@@ -3,9 +3,9 @@
   "schemaVersion": "0.1.0",
   "ruleset": "5e-2024",
   "id": "pilot",
-  "version": "0.1.0-draft.3",
-  "name": "Pilot rules reference",
-  "scope": "24 concepts chosen to test the format. Everything else in the rules is left out.",
+  "version": "0.1.0-draft.4",
+  "name": "Sample rules reference",
+  "scope": "A sample of 24 rules, spells, feats and other entries. Everything else in the rules is left out.",
   "license": "MIT",
   "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "sources": {
