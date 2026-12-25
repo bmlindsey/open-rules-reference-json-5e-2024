@@ -82,7 +82,7 @@ A small corpus in full:
       "citations": [
         {
           "id": "srd",
-          "locator": { "book": "srd-5.2.1", "chapter": "Feats", "parents": ["Fighting Style Feats"], "heading": "Archery", "page": 87 },
+          "locator": { "book": "srd-5.2.1", "chapter": "Feats", "parents": ["Feat Descriptions", "Fighting Style Feats"], "heading": "Archery", "page": 87 },
           "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
         }
       ]
@@ -331,7 +331,7 @@ When a checker is given the previous version too, it should also list every conc
 }
 ```
 
-The ORQJSON validator then checks that the `book`, `chapter`, `heading` and `page` written in a question are the ones listed here. It does not look at `checked`. A question bank that needs checked places must bind a release.
+The ORQJSON validator then checks that the `book`, `chapter`, `heading`, `entry` and pages written in a question are the ones listed here, and that the corpus is the `version` that was bound. It does not look at `checked`. A question bank that needs checked places must bind a release.
 
 **Coverage.** What to teach, and which questions teach it, belongs to the question bank. It joins its own list to concept ids. Nothing about it is stored here.
 
@@ -343,6 +343,6 @@ This section describes the project's policy. It is not legal advice.
 
 A corpus holds names, ids, headings, page numbers and the writer's own short notes. It must not hold rules text, tables, stat blocks, art or scans, and neither may its notes. Listing where a rule is printed gives no permission to copy it.
 
-A corpus that uses material from SRD 5.2.1 must carry the attribution that document asks for, as in section 1. The specification, schema and tools are under the [MIT License](LICENSE). A corpus states its own license.
+A corpus that uses material from SRD 5.2.1 must carry the attribution that document asks for, as in section 1. The specification, schema and tools are under the [MIT License](LICENSE). A corpus should state its own `license`.
 
 The format does not use the game's trademarks in its name, and applications should not suggest that its publisher endorses them.
