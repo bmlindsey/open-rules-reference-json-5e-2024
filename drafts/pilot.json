@@ -3,9 +3,9 @@
   "schemaVersion": "0.1.0",
   "ruleset": "5e-2024",
   "id": "pilot",
-  "version": "0.1.0-draft.1",
+  "version": "0.1.0-draft.2",
   "name": "Pilot rules reference",
-  "scope": "24 concepts chosen to test the format. No place has been checked by a person yet. Everything else in the rules is left out.",
+  "scope": "24 concepts chosen to test the format. Everything else in the rules is left out.",
   "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "sources": {
     "srd-5.2.1": {
@@ -25,7 +25,7 @@
       "prefix": "phb-2024",
       "publisher": "Wizards of the Coast LLC",
       "published": 2024,
-      "note": "Places were looked up in a copy that lacks the errata corrections cited here. Its printing is unknown."
+      "note": "The first printing (September 2024) does not have the errata corrections cited here."
     },
     "errata:phb-2024": {
       "name": "Player's Handbook errata",
@@ -50,6 +50,11 @@
             ],
             "heading": "Ability Check",
             "page": 176
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -62,6 +67,11 @@
             ],
             "heading": "Ability Check",
             "page": 360
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         },
         {
@@ -74,6 +84,11 @@
             ],
             "heading": "Ability Checks",
             "page": 6
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -87,6 +102,11 @@
             "heading": "Ability Checks",
             "page": 10,
             "endPage": 11
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -105,6 +125,11 @@
             ],
             "heading": "Advantage",
             "page": 176
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -117,6 +142,11 @@
             ],
             "heading": "Advantage",
             "page": 360
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         },
         {
@@ -130,6 +160,11 @@
             "heading": "Advantage/Disadvantage",
             "page": 7,
             "endPage": 8
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -143,6 +178,11 @@
             "heading": "Advantage/Disadvantage",
             "page": 12,
             "endPage": 13
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -161,6 +201,11 @@
             ],
             "heading": "Proficiency",
             "page": 186
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -173,6 +218,11 @@
             ],
             "heading": "Proficiency",
             "page": 372
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         },
         {
@@ -183,6 +233,11 @@
             "heading": "Proficiency",
             "page": 8,
             "endPage": 9
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -193,6 +248,11 @@
             "heading": "Proficiency",
             "page": 13,
             "endPage": 14
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -211,6 +271,11 @@
             ],
             "heading": "Prone [Condition]",
             "page": 186
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -223,6 +288,11 @@
             ],
             "heading": "Prone [Condition]",
             "page": 372
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -241,6 +311,11 @@
             ],
             "heading": "Hide [Action]",
             "page": 183
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -253,6 +328,11 @@
             ],
             "heading": "Hide [Action]",
             "page": 368
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         },
         {
@@ -264,7 +344,12 @@
             "entry": "Hide",
             "page": 10
           },
-          "covers": "A summary in a table; the full rule is in the glossary"
+          "covers": "A summary in a table; the full rule is in the glossary",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
+          }
         },
         {
           "id": "phb-actions",
@@ -275,7 +360,12 @@
             "entry": "Hide",
             "page": 15
           },
-          "covers": "A summary in a table; the full rule is in the glossary"
+          "covers": "A summary in a table; the full rule is in the glossary",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
+          }
         },
         {
           "id": "srd-hiding",
@@ -288,7 +378,12 @@
             "heading": "Hiding",
             "page": 11
           },
-          "covers": "When hiding is possible"
+          "covers": "When hiding is possible",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
+          }
         },
         {
           "id": "phb-hiding",
@@ -301,7 +396,12 @@
             "heading": "Hiding",
             "page": 19
           },
-          "covers": "When hiding is possible"
+          "covers": "When hiding is possible",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
+          }
         },
         {
           "id": "errata",
@@ -311,7 +411,12 @@
             "entry": "Hide [Action]",
             "page": 1
           },
-          "covers": "Corrections to the second and third paragraphs of the glossary entry"
+          "covers": "Corrections to the second and third paragraphs of the glossary entry",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 2.0"
+          }
         }
       ]
     },
@@ -329,6 +434,11 @@
             ],
             "heading": "Unarmed Strike",
             "page": 190
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -341,6 +451,11 @@
             ],
             "heading": "Unarmed Strike",
             "page": 377
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -359,6 +474,11 @@
             ],
             "heading": "Sphere [Area of Effect]",
             "page": 188
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -371,6 +491,11 @@
             ],
             "heading": "Sphere [Area of Effect]",
             "page": 374
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -389,6 +514,11 @@
             ],
             "heading": "Burning [Hazard]",
             "page": 178
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -401,6 +531,11 @@
             ],
             "heading": "Burning [Hazard]",
             "page": 362
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -419,6 +554,11 @@
             ],
             "heading": "Darkvision",
             "page": 180
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -431,6 +571,11 @@
             ],
             "heading": "Darkvision",
             "page": 365
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -451,6 +596,11 @@
             "heading": "Skills",
             "entry": "Stealth",
             "page": 9
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -465,6 +615,11 @@
             "heading": "Skills",
             "entry": "Stealth",
             "page": 14
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -487,7 +642,12 @@
             "entry": "Elvish",
             "page": 20
           },
-          "covers": "The language as a choice, without its origin"
+          "covers": "The language as a choice, without its origin",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
+          }
         },
         {
           "id": "phb",
@@ -502,6 +662,11 @@
             "heading": "Standard Languages",
             "entry": "Elvish",
             "page": 37
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -522,6 +687,11 @@
             "heading": "Dwarf",
             "entry": "Darkvision",
             "page": 84
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -536,6 +706,11 @@
             "heading": "Dwarf Traits",
             "entry": "Darkvision",
             "page": 188
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -555,6 +730,11 @@
             ],
             "heading": "Vex",
             "page": 90
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -568,6 +748,11 @@
             ],
             "heading": "Vex",
             "page": 214
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -588,7 +773,12 @@
             "entry": "Shield",
             "page": 92
           },
-          "covers": "Price, weight and Armor Class bonus"
+          "covers": "Price, weight and Armor Class bonus",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
+          }
         },
         {
           "id": "phb-table",
@@ -602,7 +792,12 @@
             "entry": "Shield",
             "page": 219
           },
-          "covers": "Price, weight and Armor Class bonus"
+          "covers": "Price, weight and Armor Class bonus",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
+          }
         },
         {
           "id": "srd-training",
@@ -616,7 +811,12 @@
             "heading": "Shield",
             "page": 92
           },
-          "covers": "The need for training"
+          "covers": "The need for training",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
+          }
         },
         {
           "id": "phb-training",
@@ -630,7 +830,12 @@
             "heading": "Shield",
             "page": 219
           },
-          "covers": "The need for training"
+          "covers": "The need for training",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
+          }
         },
         {
           "id": "errata",
@@ -640,7 +845,12 @@
             "entry": "Armor Table",
             "page": 1
           },
-          "covers": "A correction to the Shield category line of the table"
+          "covers": "A correction to the Shield category line of the table",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 2.0"
+          }
         }
       ]
     },
@@ -658,6 +868,11 @@
             ],
             "heading": "Shield",
             "page": 161
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -670,6 +885,11 @@
             ],
             "heading": "Shield",
             "page": 316
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -688,6 +908,11 @@
             ],
             "heading": "Flaming Sphere",
             "page": 132
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -700,6 +925,11 @@
             ],
             "heading": "Flaming Sphere",
             "page": 275
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         },
         {
@@ -710,7 +940,12 @@
             "entry": "Flaming Sphere",
             "page": 1
           },
-          "covers": "A correction to the school of magic"
+          "covers": "A correction to the school of magic",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 2.0"
+          }
         }
       ],
       "note": "SRD 5.2.1 does not include the errata version 2.0 correction, so the SRD and the corrected handbook name different schools of magic."
@@ -730,6 +965,11 @@
             ],
             "heading": "Archery",
             "page": 87
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -743,6 +983,11 @@
             ],
             "heading": "Archery",
             "page": 209
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -762,6 +1007,11 @@
             ],
             "heading": "Magic Initiate",
             "page": 87
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -775,6 +1025,11 @@
             ],
             "heading": "Magic Initiate",
             "page": 201
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -794,6 +1049,11 @@
             ],
             "heading": "Grappler",
             "page": 87
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -807,6 +1067,11 @@
             ],
             "heading": "Grappler",
             "page": 204
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         },
         {
@@ -817,7 +1082,12 @@
             "entry": "Grappler",
             "page": 1
           },
-          "covers": "A correction to the Fast Wrestler benefit"
+          "covers": "A correction to the Fast Wrestler benefit",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 2.0"
+          }
         }
       ]
     },
@@ -836,6 +1106,11 @@
             ],
             "heading": "Level 1: Second Wind",
             "page": 48
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -849,6 +1124,11 @@
             ],
             "heading": "Level 1: Second Wind",
             "page": 91
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -868,6 +1148,11 @@
             ],
             "heading": "Agonizing Blast",
             "page": 72
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -881,6 +1166,11 @@
             ],
             "heading": "Agonizing Blast",
             "page": 155
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ]
@@ -900,10 +1190,24 @@
             ],
             "heading": "Lucky",
             "page": 201
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ],
-      "note": "Not found in SRD 5.2.1 by a text search. Nobody has confirmed this yet."
+      "absentFrom": [
+        {
+          "book": "srd-5.2.1",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
+          }
+        }
+      ]
     },
     {
       "id": "phb-2024:feature/ranger/beast-master/primal-companion",
@@ -921,10 +1225,24 @@
             ],
             "heading": "Level 3: Primal Companion",
             "page": 122
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ],
-      "note": "Not found in SRD 5.2.1 by a text search. Nobody has confirmed this yet."
+      "absentFrom": [
+        {
+          "book": "srd-5.2.1",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
+          }
+        }
+      ]
     },
     {
       "id": "phb-2024:creature/beast-of-the-land",
@@ -942,10 +1260,24 @@
             ],
             "heading": "Beast of the Land",
             "page": 123
+          },
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "first printing, September 2024"
           }
         }
       ],
-      "note": "Not found in SRD 5.2.1 by a text search. Nobody has confirmed this yet."
+      "absentFrom": [
+        {
+          "book": "srd-5.2.1",
+          "checked": {
+            "date": "2026-12-25",
+            "by": "Brandon Lindsey",
+            "against": "PDF, version 5.2.1"
+          }
+        }
+      ]
     }
   ]
 }
