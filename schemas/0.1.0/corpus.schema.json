@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmlindsey.github.io/open-rules-reference-json-5e-2024/schemas/0.1.0/corpus.schema.json",
+  "title": "Open Rules Reference JSON for 5e (2024)",
+  "description": "An index of fifth edition (2024) rules: what each thing is called in data, and where it is printed. The specification document explains the rules a schema cannot check.",
+  "type": "object",
+  "properties": {
+    "$schema": {"description": "Location of this schema, for editors.", "type": "string", "pattern": "\\S"},
+    "format": {"const": "orrjson", "description": "Name of the format."},
+    "schemaVersion": {"const": "0.1.0", "description": "Exact version of the format."},
+    "ruleset": {"const": "5e-2024", "description": "The game rules that are indexed."},
+    "id": {"description": "Name of the corpus. Stays the same in every version.", "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "version": {
+      "description": "Version of the corpus (Semantic Versioning). With a suffix, such as 0.3.0-draft.1, it is a draft. Without one it is a release.",
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "name": {"$ref": "#/$defs/text", "description": "Title for people."},
+    "scope": {"$ref": "#/$defs/text", "description": "What the corpus covers, and what it is known to leave out."},
+    "license": {"$ref": "#/$defs/text", "description": "Terms of the corpus."},
+    "attribution": {"$ref": "#/$defs/text", "description": "Credit for the corpus."},
+    "sources": {
+      "description": "The books and documents that are cited. The member name is the book code that citations use.",
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/bookCode"},
+      "properties": {
+        "srd-5.2.1": {"properties": {"prefix": {"const": "srd-5.2"}}},
+        "phb-2024": {"properties": {"prefix": {"const": "phb-2024"}}},
+        "dmg-2024": {"properties": {"prefix": {"const": "dmg-2024"}}},
+        "mm-2024": {"properties": {"prefix": {"const": "mm-2024"}}},
+        "basic-rules-2024": {"properties": {"prefix": false}}
+      },
+      "patternProperties": {
+        ":": {"properties": {"prefix": {"not": {"enum": ["srd-5.2", "phb-2024", "dmg-2024", "mm-2024"]}}}},
+        "": {"$ref": "#/$defs/source"}
+      }
+    },
+    "concepts": {"description": "Every named thing in the index.", "type": "array", "items": {"$ref": "#/$defs/concept"}},
+    "extensions": {"$ref": "#/$defs/extensions"}
+  },
+  "required": ["format", "schemaVersion", "ruleset", "id", "version", "name", "scope", "sources", "concepts"],
+  "additionalProperties": false,
+  "$defs": {
+    "text": {"description": "Plain text with at least one visible character. Never HTML or code.", "type": "string", "pattern": "\\S"},
+    "url": {"description": "Web address.", "type": "string", "pattern": "^https?://\\S+$"},
+    "page": {"description": "Page number as printed on the page, never the position in a PDF viewer.", "type": "integer", "minimum": 1},
+    "prefix": {"description": "The part of a concept id before the colon.", "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"},
+    "conceptId": {
+      "description": "Id of a concept: prefix:kind/slug, with more segments where needed.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)+$"
+    },
+    "bookCode": {
+      "description": "One of the fixed codes, or prefix:word for any other source.",
+      "type": "string",
+      "pattern": "^(?:srd-5\\.2\\.1|phb-2024|dmg-2024|mm-2024|basic-rules-2024|[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*)$"
+    },
+    "extensions": {
+      "description": "Application data, under a reverse-DNS name the application controls. Must not change the meaning of any other field.",
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$"},
+      "additionalProperties": {"type": "object"}
+    },
+    "source": {
+      "description": "A book or document.",
+      "type": "object",
+      "properties": {
+        "name": {"$ref": "#/$defs/text", "description": "Title."},
+        "medium": {"enum": ["print", "pdf", "web"], "description": "What a reader opens."},
+        "prefix": {"$ref": "#/$defs/prefix", "description": "Prefix of the ids of concepts first found in this source."},
+        "publisher": {"$ref": "#/$defs/text", "description": "Publisher."},
+        "published": {"description": "Year.", "type": "integer", "minimum": 1000, "maximum": 9999},
+        "version": {"$ref": "#/$defs/text", "description": "Version of the document."},
+        "url": {"$ref": "#/$defs/url", "description": "Where to find it."},
+        "license": {"$ref": "#/$defs/text", "description": "Terms of the source."},
+        "attribution": {"$ref": "#/$defs/text", "description": "The credit it requires."},
+        "note": {"$ref": "#/$defs/text", "description": "Anything else."},
+        "extensions": {"$ref": "#/$defs/extensions"}
+      },
+      "required": ["name", "medium"],
+      "additionalProperties": false
+    },
+    "concept": {
+      "description": "One named thing in the rules.",
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "#/$defs/conceptId"},
+        "name": {"$ref": "#/$defs/text", "description": "The name as printed in the source of the prefix, without a tag in brackets."},
+        "otherNames": {"description": "Other printed names, for search only.", "type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 1, "uniqueItems": true},
+        "citations": {"description": "Where it is printed. May be empty in a draft.", "type": "array", "items": {"$ref": "#/$defs/citation"}},
+        "absentFrom": {"description": "Sources that somebody searched without finding it.", "type": "array", "items": {"$ref": "#/$defs/absence"}, "minItems": 1},
+        "formerIds": {"description": "Wrong ids that this one replaced. For migration only.", "type": "array", "items": {"$ref": "#/$defs/conceptId"}, "minItems": 1},
+        "note": {"$ref": "#/$defs/text", "description": "A short remark for people, in the writer's own words."},
+        "extensions": {"$ref": "#/$defs/extensions"}
+      },
+      "required": ["id", "name", "citations"],
+      "additionalProperties": false
+    },
+    "citation": {
+      "description": "One place where a concept is printed.",
+      "type": "object",
+      "properties": {
+        "id": {"description": "Name of this place, unique within the concept.", "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"},
+        "locator": {"$ref": "#/$defs/locator"},
+        "covers": {"$ref": "#/$defs/text", "description": "Which part of the concept is printed here, when it is not the whole."},
+        "checked": {"$ref": "#/$defs/checked"},
+        "extensions": {"$ref": "#/$defs/extensions"}
+      },
+      "required": ["id", "locator"],
+      "additionalProperties": false
+    },
+    "locator": {
+      "description": "A place in a source.",
+      "type": "object",
+      "properties": {
+        "book": {"$ref": "#/$defs/bookCode"},
+        "chapter": {"$ref": "#/$defs/text", "description": "The chapter, as printed."},
+        "parents": {"description": "Headings between the chapter and the heading, the widest first.", "type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 1},
+        "heading": {"$ref": "#/$defs/text", "description": "The nearest heading over the passage, as printed, including a tag in brackets."},
+        "entry": {"$ref": "#/$defs/text", "description": "The named part under the heading that holds the passage, when the heading covers several."},
+        "page": {"$ref": "#/$defs/page"},
+        "endPage": {"$ref": "#/$defs/page", "description": "Last page, when the passage runs on."},
+        "url": {"$ref": "#/$defs/url", "description": "The same passage online. Required when the medium is web."}
+      },
+      "required": ["book", "heading"],
+      "additionalProperties": false
+    },
+    "absence": {
+      "description": "A source that somebody searched without finding the concept.",
+      "type": "object",
+      "properties": {
+        "book": {"$ref": "#/$defs/bookCode"},
+        "checked": {"$ref": "#/$defs/checked"},
+        "note": {"$ref": "#/$defs/text"}
+      },
+      "required": ["book", "checked"],
+      "additionalProperties": false
+    },
+    "checked": {
+      "description": "Who confirmed this, when, and with which copy.",
+      "type": "object",
+      "properties": {
+        "date": {"description": "Day of the check, as YYYY-MM-DD.", "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "by": {"$ref": "#/$defs/text", "description": "The person, by any name they are willing to publish."},
+        "against": {"$ref": "#/$defs/text", "description": "The exact copy: a printing, a version, or the day a web page was read."},
+        "note": {"$ref": "#/$defs/text", "description": "A remark. Never quoted rules text."}
+      },
+      "required": ["date", "by", "against"],
+      "additionalProperties": false
+    }
+  }
+}

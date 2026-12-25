@@ -7,7 +7,8 @@ Open Rules Reference JSON (ORRJSON) is a file format for an index of the fifth e
 The format does not hold the rules themselves. It has no rules text, no numbers from the rules, no questions and no lesson plans. It belongs to no application and can be used without any other format.
 
 - Meaning is defined by this document.
-- Structure will be defined by `schemas/0.1.0/corpus.schema.json` (JSON Schema Draft 2020-12). The schema and the validator are not written yet.
+- Structure is defined by [`schemas/0.1.0/corpus.schema.json`](schemas/0.1.0/corpus.schema.json) (JSON Schema Draft 2020-12).
+- `scripts/validate.py` checks a corpus against both, as section 9 describes.
 
 **Must**, **should** and **may** mark requirements, recommendations and permissions.
 
@@ -308,7 +309,7 @@ A consistent corpus meets all of these:
 8. No concept is both cited from a source and absent from it.
 9. No date of a check is in the future.
 
-**Warnings** mark what is probably a mistake: a kind that is not in section 3, an id whose prefix does not fit what `citations` and `absentFrom` say about the SRD, a source that nothing uses, and two concepts of the same kind with the same name.
+**Warnings** mark what is probably a mistake: a kind that is not in section 3, an id whose prefix does not fit what `citations` and `absentFrom` say about the SRD, a source that nothing uses, and two concepts with the same name whose ids differ only in the prefix or the last segment. Darkvision as a trait of dwarves and as a trait of elves is not a mistake.
 
 When a checker is given the previous version too, it should also list every concept that changed, and report a locator that changed while its `checked` stayed the same.
 
