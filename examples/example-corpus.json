@@ -46,7 +46,7 @@
       "citations": [
         {
           "id": "srd",
-          "locator": { "book": "srd-5.2.1", "chapter": "Feats", "parents": ["Fighting Style Feats"], "heading": "Archery", "page": 87 },
+          "locator": { "book": "srd-5.2.1", "chapter": "Feats", "parents": ["Feat Descriptions", "Fighting Style Feats"], "heading": "Archery", "page": 87 },
           "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
         }
       ]
