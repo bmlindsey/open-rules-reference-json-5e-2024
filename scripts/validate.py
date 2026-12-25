@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Check Open Rules Reference JSON corpora.
+"""Check Open Rules Reference JSON files.
 
 Usage: python scripts/validate.py [options] corpus.json [more.json ...]
        python scripts/validate.py --self-test
 Needs: pip install jsonschema
 
-  --previous FILE  also compare one corpus with its previous version
-  --release        hold a draft to the rules for a release as well
-  --json           print the findings as JSON
+  --previous FILE  also show what changed since an older version
+  --release        also check whether a draft is ready to release
+  --json           print the results as JSON
 
-There are three checks: structure (the JSON Schema), consistency (SPECIFICATION.md
-section 9) and release (section 8). Warnings mark what is probably a mistake and
-never make a corpus fail. Whether a page is right is not checked: that takes a
-person with the book. Nothing is ever fetched or changed.
+The checker looks at three things: structure (does the file match the schema),
+consistency (SPECIFICATION.md section 9) and release (section 8). Warnings point
+out what is probably a mistake and never make a file fail. The checker cannot
+tell whether a page is right: only a person with the book can. It never goes
+online and never changes a file.
 
 Exit codes: 0 passed, 1 failed, 2 wrong usage.
 """

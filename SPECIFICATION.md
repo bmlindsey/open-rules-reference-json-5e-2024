@@ -1,37 +1,55 @@
 # Open Rules Reference JSON Specification for 5e (2024)
 
-Version 0.1.0, working draft for review, 25 December 2026
+Version 0.1.0 (preview)
 
-Open Rules Reference JSON (ORRJSON) is a file format for an index of the fifth edition (2024) rules. For each rule, spell, feat, condition or other named thing it answers two questions: **what is it called in data**, and **where is it printed**. It also records whether somebody has checked the place.
+Open Rules Reference JSON (ORRJSON) is a file format for an index of the fifth edition (2024) rules. For each rule, spell, feat, condition or other named thing, it answers three questions:
 
-The format does not hold the rules themselves. It has no rules text, no numbers from the rules, no questions and no lesson plans. It belongs to no application and can be used without any other format.
+- **What is its id?** Software uses the id to refer to it.
+- **Where is it printed?** The book, chapter, heading and page.
+- **Has a person checked that place?** If so, who, when, and in which copy.
 
-- Meaning is defined by this document.
-- Structure is defined by [`schemas/0.1.0/corpus.schema.json`](schemas/0.1.0/corpus.schema.json) (JSON Schema Draft 2020-12).
-- `scripts/validate.py` checks a corpus against both, as section 9 describes.
+The format does not contain the rules themselves. It is not tied to any app, and you can use it on its own.
 
-**Must**, **should** and **may** mark requirements, recommendations and permissions.
+This document is for anyone who wants to read, make or use one of these files. If you only want to see what a file looks like, section 1 is enough.
 
-Two words are used throughout. A **concept** is one named thing in the rules. A **corpus** is one file of concepts and the sources they are printed in.
+**Words used here**
 
-## 1. A corpus at a glance
+| Word | Meaning |
+| --- | --- |
+| Concept | One named thing in the rules, such as Grappled or Fireball |
+| Corpus | One file: a list of concepts and the sources they are printed in |
+| Source | A book, document or website |
+| Citation | One place where a concept is printed |
+| Locator | The part of a citation that gives the book, chapter, heading and page |
+| Prefix | The part of an id before the colon, such as `srd-5.2` |
+| SRD | The System Reference Document, a free document with part of the rules |
+| Errata | A publisher's list of corrections to a book |
+| Checker | A program that looks for mistakes in a corpus |
 
-One file holds a whole corpus.
+**Must** means required. **Should** means recommended. **May** means allowed.
+
+The [schema](schemas/0.1.0/corpus.schema.json) (JSON Schema Draft 2020-12) defines the layout of a file. This document defines what the fields mean. The checker, `scripts/validate.py`, tests a file against both. The [README](README.md#check-your-own-file) shows how to run it.
+
+## 1. What a file contains
+
+One file holds one whole corpus.
 
 | Field | Required | What it holds |
 | --- | --- | --- |
-| `$schema` | | Location of the schema, for editors |
-| `format`, `schemaVersion`, `ruleset` | yes | `orrjson`, `0.1.0` and `5e-2024` |
-| `id` | yes | Name of the corpus in lowercase with hyphens. Stays the same in every version |
+| `$schema` | | Address of the schema, which helps some editors |
+| `format` | yes | Always `orrjson` |
+| `schemaVersion` | yes | Version of the format: `0.1.0` |
+| `ruleset` | yes | Always `5e-2024` |
+| `id` | yes | Short name of the corpus, in lowercase with hyphens. It stays the same in every version |
 | `version` | yes | Version of the corpus (section 8) |
-| `name` | yes | Title for people |
+| `name` | yes | Title for people to read |
 | `scope` | yes | What the corpus covers, and what it is known to leave out |
-| `license`, `attribution` | | Terms and credit for the corpus |
-| `sources` | yes | The books and documents that are cited (section 4) |
+| `license`, `attribution` | | The terms of use, and the credit it gives |
+| `sources` | yes | The books and documents it points to (section 4) |
 | `concepts` | yes | The concepts (section 5) |
-| `extensions` | | Application data |
+| `extensions` | | Extra data for a particular app (section 10) |
 
-A small corpus in full:
+Here is a small but complete corpus:
 
 ```json
 {
@@ -101,81 +119,94 @@ A small corpus in full:
 }
 ```
 
-The reviewer is invented. The SRD pages are the real ones. The two handbook citations have not been checked, so they give no page and have no `checked`.
+The reviewer in this example is made up, but the SRD pages are real. Nobody has checked the two *Player's Handbook* citations, so they have no `page` and no `checked`.
 
-## 2. Principles
+## 2. Main ideas
 
-**An index, not a rulebook.** A corpus says where to read a rule, never what the rule says.
+**It is an index, not a rulebook.** A corpus says where to read a rule, never what the rule says.
 
-**Unchecked never looks checked.** A place without `checked` is a lead. An application that shows one must say that it is unconfirmed.
+**Unchecked places are marked as unchecked.** A citation without `checked` is only a lead. An app that shows one must say that it is unconfirmed.
 
-**Absent means "not stated".** It never means no, none or zero, and `null` is not used. A concept without an SRD citation is not thereby missing from the SRD. Only `absentFrom` says that.
+**A missing field means "not stated".** It never means no, none or zero, and `null` is not used. For example, a concept without an SRD citation might still be in the SRD. Only `absentFrom` says that it is not.
 
-**Nothing is guessed.** An id that is not found is unresolved. A reader must never look for a similar name instead. Names are for people and for search.
+**Software must not guess.** If an id is not found, the answer is "not found". Software must not pick something with a similar name instead. Names are for people and for search.
 
-**One way only.** A corpus does not refer to characters, questions or topics. They refer to it.
+**Links go one way.** Character and question files can point to a corpus. A corpus does not point back to them.
 
-**Text is plain text.** A reader must not treat it as HTML or code.
+**Text is plain text.** Software must not treat it as HTML or code.
 
 ## 3. Ids
 
-### Form
+### How an id is built
 
-A concept id has the form `prefix:kind/slug`, with more segments where needed, such as `srd-5.2:feature/fighter/second-wind`. It is the content id of [Open Character JSON](https://github.com/bmlindsey/open-character-json-5e-2024) (OCJSON), and the same thing has the same id in both. The exact pattern is:
+An id has the form `prefix:kind/name`. Some ids have extra parts, such as `srd-5.2:feature/fighter/second-wind`.
+
+| Part | In `srd-5.2:condition/grappled` | Meaning |
+| --- | --- | --- |
+| Prefix | `srd-5.2` | The source the id is based on |
+| Kind | `condition` | What sort of thing it is |
+| Name | `grappled` | Its name, in lowercase with hyphens |
+
+[Open Character JSON](https://github.com/bmlindsey/open-character-json-5e-2024) (OCJSON) uses the same ids, so the same thing must have the same id in both formats. Section 3 of the OCJSON specification explains how to turn a name into an id and which extra parts to use. In ORRJSON, that advice is required.
+
+If the OCJSON specification itself uses an id, keep that id. For example, Unarmed Strike is `srd-5.2:action/unarmed-strike`, even though the Rules Glossary does not label it as an action.
+
+For software, the exact pattern is:
 
 ```
 ^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)+$
 ```
 
-The naming advice in section 3 of the OCJSON specification applies here as a rule: how a name becomes a slug, and which segments go in the middle. An id that the OCJSON specification itself uses must be kept. This is why Unarmed Strike is `srd-5.2:action/unarmed-strike`, although the glossary does not tag it as an action.
+### Choosing the prefix
 
-### The prefix: SRD first
+1. If the concept is in the SRD, use `srd-5.2`.
+2. If not, use the prefix of the first 2024 rulebook that prints it, such as `phb-2024`.
+3. For homebrew and other publishers, use a prefix of your own.
 
-1. If the concept is in the SRD, the prefix is `srd-5.2`.
-2. If not, it is the prefix of the first 2024 rules book that prints it, such as `phb-2024`.
-3. Homebrew and other publishers use a prefix of their own.
+This applies to general rules as well as to character options. An ability check, for example, is `srd-5.2:rule/ability-check`.
 
-This holds for general rules as well as for options, so an ability check is `srd-5.2:rule/ability-check`. There is no separate prefix for rules that belong to no book.
+A concept is "in the SRD" only if the rule itself is printed there. A mention of its name is not enough. If the SRD prints only part of the rule, the prefix is still `srd-5.2`, and `covers` in the citation says which part.
 
-"In the SRD" means that the rule itself is printed there. A mention of the name is not enough. When the SRD prints only part of the concept, the prefix is still `srd-5.2`, and `covers` on the citation says which part.
+**A prefix does not give permission to quote.** It only shows which source the id was based on. To see where something is printed, look at `citations` and `absentFrom`.
 
-**The prefix records where the concept was first found, and says nothing about permission to quote.** What is printed where today is in `citations` and `absentFrom`.
+### Choosing the kind
 
-### The kind
-
-The kind is the segment after the colon. It is not repeated in a field of its own.
+Use the most exact kind that fits. Use `rule` only when no other kind does.
 
 | Kind | Used for |
 | --- | --- |
-| Those recommended in OCJSON | `class`, `subclass`, `species`, `background`, `feat`, `feature`, `trait`, `option`, `spell`, `spell-school`, `skill`, `tool`, `language`, `weapon`, `armor`, `gear`, `magic-item`, `weapon-group`, `armor-group`, `weapon-property`, `mastery`, `condition`, `damage-type`, `creature-type`, `creature`, `action` |
-| `area-of-effect`, `attitude`, `hazard` | Glossary entries with that tag. The other two tags, Action and Condition, are in the row above |
+| `class`, `subclass`, `species`, `background`, `feat`, `feature`, `trait`, `option`, `spell`, `spell-school`, `skill`, `tool`, `language`, `weapon`, `armor`, `gear`, `magic-item`, `weapon-group`, `armor-group`, `weapon-property`, `mastery`, `condition`, `damage-type`, `creature-type`, `creature`, `action` | The kinds recommended in OCJSON |
+| `area-of-effect`, `attitude`, `hazard` | Rules Glossary entries with that tag. Entries tagged Action or Condition use `action` or `condition` |
 | `ability`, `sense` | The six abilities, and senses such as Darkvision |
 | `rule` | Every other rule or term, such as Cover, Proficiency or Opportunity Attacks |
 
-Use the most precise kind that fits, and `rule` only when none does. Another lowercase word is valid, but a checker should warn about it, since it may be a misspelling.
+You may use another lowercase word as a kind, but a checker should warn about it in case it is a misspelling.
 
-For a `rule`, the slug comes from the entry in the Rules Glossary when there is one, and otherwise from the heading. The glossary has "Ability Check" and a chapter has "Ability Checks", so the slug is `ability-check`. A tag in brackets is never part of a slug or a `name`.
+For a `rule`, take the name in the id from the Rules Glossary if it has an entry there. Otherwise, take it from the heading. For example, the glossary has "Ability Check" and a chapter has "Ability Checks", so the id ends in `ability-check`.
 
-### An id does not change
+Some glossary headings have a tag in brackets, such as `Grappled [Condition]`. Leave the tag out of the id and out of `name`.
 
-From the first release that contains it, an id is permanent. A new SRD that adds the concept, a reprint, or a better name does not change it.
+### Ids are permanent
 
-The one exception is an id that was wrong on the day it was assigned, such as a misspelling, or `phb-2024` for something the SRD did contain. It is then corrected, and the old id goes in `formerIds`. An id is never used again for something else.
+Once an id appears in a release (section 8), it does not change. It stays the same even if a new SRD adds the concept, the book is reprinted, or a better name comes along.
+
+The only exception is an id that was wrong from the start. It may have been misspelled, or it may have used `phb-2024` for something that was in the SRD. In that case, correct the id and list the old one in `formerIds`. Never use an old id for something else.
 
 ## 4. Sources
 
-`sources` has one member for each book or document that is cited. The member name is the **book code** that citations use.
+`sources` lists each book or document that the corpus points to. Each one is stored under a short **book code**, and citations use that code.
 
 | Field | Required | What it holds |
 | --- | --- | --- |
 | `name` | yes | Title |
 | `medium` | yes | `print`, `pdf` or `web` |
-| `prefix` | | Prefix of the ids of concepts first found in this source |
-| `publisher`, `published`, `version`, `url` | | Publisher, year, version and address |
-| `license`, `attribution` | | Terms of the source and the credit it requires, where known |
-| `note`, `extensions` | | Anything else |
+| `prefix` | | The id prefix that belongs to this source |
+| `publisher`, `published`, `version`, `url` | | Publisher, year, version and web address |
+| `license`, `attribution` | | The terms of the source, and the credit it asks for, if known |
+| `note` | | Anything else |
+| `extensions` | | Extra data for a particular app |
 
-These codes are fixed, so that every corpus and every question uses the same ones:
+These book codes are fixed, so that every file uses the same ones:
 
 | Book code | Id prefix | Source |
 | --- | --- | --- |
@@ -183,70 +214,76 @@ These codes are fixed, so that every corpus and every question uses the same one
 | `phb-2024` | `phb-2024` | Player's Handbook (2024) |
 | `dmg-2024` | `dmg-2024` | Dungeon Master's Guide (2024) |
 | `mm-2024` | `mm-2024` | Monster Manual (2024 rules, published 2025) |
-| `basic-rules-2024` | | Basic Rules (2024), online |
+| `basic-rules-2024` | none | Basic Rules (2024), online |
 
-Any other source has a code of the form `prefix:word`, such as `tidebound:harbor-guide`.
+For any other source, make a code of the form `prefix:word`, such as `tidebound:harbor-guide`.
 
-- **The code of the SRD is exact and its id prefix is not.** SRD 5.2.2 would be a new source with the prefix `srd-5.2`. Ids stay the same, and each concept gets a new citation once somebody has looked it up there.
-- **Printings of a book share one code.** Which printing somebody looked at is in `checked`. If a later printing moves a passage, correct the page and check it again.
-- **An errata document is a source like any other**, such as `errata:phb-2024`. A concept that it changes cites it beside the original place.
+- **SRD versions:** the book code names the exact version, but the id prefix does not. SRD 5.2.2, for example, would be a new source that still has the prefix `srd-5.2`. The ids would stay the same, and each concept would get a new citation once a person had looked it up there.
+- **Printings:** all printings of a book share one code. `checked` says which printing a person looked at. If a later printing moves a passage, correct the page and check it again.
+- **Errata:** an errata document is a source of its own, such as `errata:phb-2024`. A concept that it changes has a citation for the errata as well as for the original place.
 
 ## 5. Concepts
 
 | Field | Required | What it holds |
 | --- | --- | --- |
-| `id` | yes | Section 3 |
-| `name` | yes | The name as printed in the source of the prefix |
-| `otherNames` | | Other printed names, for search only |
-| `citations` | yes | Where it is printed (section 6). May be empty in a draft |
-| `absentFrom` | | Sources that somebody searched without finding it |
+| `id` | yes | The id (section 3) |
+| `name` | yes | The name as printed in the source that the prefix stands for |
+| `otherNames` | | Other printed names, used only for search |
+| `citations` | yes | Where it is printed (section 6). The list may be empty in a draft |
+| `absentFrom` | | Sources that a person searched without finding it |
 | `formerIds` | | Wrong ids that this one replaced |
-| `note` | | A short remark for people, in the writer's own words |
-| `extensions` | | Application data |
+| `note` | | A short remark, in the writer's own words |
+| `extensions` | | Extra data for a particular app |
 
-**One concept for each thing that a character, a question or a reader needs to name.** Shield the spell and a Shield on the arm are two concepts, `spell/shield` and `armor/shield`. Darkvision is one concept as a sense and another as a trait of a species. A pick made within an option is not a concept of its own: there is one Magic Initiate, whatever class list was chosen.
+**Each thing that needs its own name is its own concept.** For example:
 
-**Several concepts may cite the same place.** Dwarvish and Elvish are two languages in one table. This does not make them the same or connect them.
+- Shield the spell and a Shield you carry are two concepts: `spell/shield` and `armor/shield`.
+- Darkvision as a sense and Darkvision as a trait of a species are separate concepts.
+- Magic Initiate is one concept, whichever class list a player picks. A choice made within an option is not a concept of its own.
 
-**`absentFrom`** lists entries with a `book`, a `checked`, and optionally a `note`. The `checked` is always required: without it there is nothing to say.
+**Several concepts may point to the same place.** Dwarvish and Elvish are two languages in one table. Sharing a place does not make them the same or connect them.
 
-**`formerIds`** is for migration. A tool can use it to correct old files. Characters and questions must use the current id, and a reader must not treat an old one as equal without saying so.
+**`absentFrom`** is a list. Each item must have a `book` and a `checked`, and may have a `note`.
+
+**`formerIds`** helps software update old files. Characters and questions must use the current id. Software that accepts an old id must say so.
 
 ## 6. Citations
 
 | Field | Required | What it holds |
 | --- | --- | --- |
-| `id` | yes | Name of this place, unique within the concept |
-| `locator` | yes | The place |
-| `covers` | | Which part of the concept is printed here, when it is not the whole |
+| `id` | yes | A short name for this place. No two citations of one concept may share it |
+| `locator` | yes | The place itself |
+| `covers` | | Which part of the concept is printed here, if it is not all of it |
 | `checked` | | Who confirmed the place (section 7) |
-| `extensions` | | Application data |
+| `extensions` | | Extra data for a particular app |
 
-### `locator`
+### The locator
 
 | Field | Required | What it holds |
 | --- | --- | --- |
 | `book` | yes | A book code from `sources` |
-| `heading` | yes | The nearest heading over the passage |
+| `heading` | yes | The closest heading above the passage |
 | `chapter` | | The chapter |
-| `parents` | | Headings between the chapter and `heading`, the widest first |
-| `entry` | | The named part under the heading that holds the passage, when the heading covers several |
+| `parents` | | Any headings between the chapter and `heading`, starting with the broadest |
+| `entry` | | The named part under the heading that holds the passage, if the heading covers several |
 | `page`, `endPage` | | First and last page of the passage |
-| `url` | | The same passage online. Required when the medium is `web` |
+| `url` | | The same passage online. Required if the source's medium is `web` |
 
-- **Write chapter and headings exactly as printed**, including a tag in brackets: `Grappled [Condition]`. Applications compare them. Letter case, spacing and the style of quotation marks do not matter.
-- **`entry` is for a name that is not a heading**: a row of a table, a bold name that opens a paragraph, such as a trait of a species, or an item in an errata document. Write it as printed there, even when it is not the name of the concept. An erratum to the Shield may stand under "Armor Table".
-- **`page` is the number printed on the page**, never the position in a PDF viewer. It is the page that holds the passage, even when the heading is on the page before.
-- **Leave `page` out until somebody has looked it up.** Never estimate one. A page from an older index may be kept without `checked`.
-- `endPage` is used only when the passage runs on. Passages in separate places are separate citations.
+- **Copy the chapter and headings exactly as printed**, including a tag in brackets, such as `Grappled [Condition]`. Software compares them. Differences in capital letters, spacing and the style of quotation marks do not matter.
+- **Use `entry` for a name that is not a heading.** It may be a row in a table, a bold name that opens a paragraph, such as a species trait, or an item in an errata document. Copy it as printed, even if it differs from the concept's name. A correction to the Shield, for example, may be listed under "Armor Table".
+- **`page` is the number printed on the page**, not the position shown by a PDF viewer. Give the page that has the passage, even if its heading is on the page before.
+- **Never estimate a page.** Leave `page` out until a person has looked it up. A page number from an older index may be kept, but without `checked`.
+- **Use `endPage` only if the passage continues onto another page.** Passages in separate places are separate citations.
 
-### The id of a citation
+### The citation's id
 
-It has 1 to 100 characters: letters, digits and `. _ -`, starting with a letter or digit. Choose one that says which passage is meant and that stays true when a page changes, such as `phb`, `phb-glossary` or `srd-play`. The order of the list has no meaning.
+Pick a name that says which passage it is and stays true if the page changes, such as `phb`, `phb-glossary` or `srd-play`. It may have up to 100 letters, digits, dots, underscores and hyphens, and must start with a letter or digit. The order of the citations has no meaning.
 
-A corrected heading or page keeps the id, because the passage is the same. A different passage gets a new id. A released id is not used again for another passage.
+If you correct a heading or page, keep the id, because it is still the same passage. A different passage needs a new id. Once an id has been in a release, never use it for another passage.
 
 ## 7. Checking
+
+`checked` records that a person looked a place up:
 
 ```json
 { "date": "2026-12-26", "by": "Example Reviewer", "against": "first printing" }
@@ -254,70 +291,87 @@ A corrected heading or page keeps the id, because the passage is the same. A dif
 
 | Field | Required | What it holds |
 | --- | --- | --- |
-| `date` | yes | Day of the check |
-| `by` | yes | The person, by any name they are willing to publish |
+| `date` | yes | The day of the check |
+| `by` | yes | The person, by any name they are happy to make public |
 | `against` | yes | The exact copy: a printing, a version, or the day a web page was read |
-| `note` | | A remark, never quoted rules text |
+| `note` | | A remark. It must never quote rules text |
 
-**On a citation**, `checked` means that a person opened that copy and found the rule for this concept, not only its name, under this heading and on this page. If there is a `covers`, they confirmed it too.
+**In a citation**, it means that the person opened that copy and found the rule itself, not only its name, under this heading and on this page. If the citation has `covers`, they confirmed that too.
 
-**In `absentFrom`**, it means that a person searched that copy and the rule is not there.
+**In `absentFrom`**, it means that the person searched that copy and the rule is not there.
 
-- A program may find candidates. Its finding is not a check until a person confirms it.
-- **When a locator or `covers` changes, the old `checked` must be removed or replaced.**
-- One check speaks for one place. A check of the SRD says nothing about the handbook.
-- A check says nothing about permission to quote. That is decided for each quotation by whoever publishes it.
+- A program may suggest places, but only a person can check one.
+- **If a locator or `covers` changes, the old `checked` must be removed or replaced.**
+- Each check is for one place only. Checking the SRD says nothing about the *Player's Handbook*.
+- A check does not give permission to quote. Whoever publishes a quotation is responsible for that decision.
 
 ## 8. Versions, drafts and releases
 
-The version of the format, `schemaVersion`, and the version of a corpus, `version`, are independent. Both use Semantic Versioning, and a released version of either never changes. Each schema accepts only its own exact `schemaVersion`. Version 0.1.0 of the format is not released yet, so it may still change.
+There are two version numbers, and they are independent:
 
-For a corpus:
+- `schemaVersion` is the version of the format. Each schema accepts only its own exact version. Format version 0.1.0 is a preview, so it may still change.
+- `version` is the version of the corpus.
 
-| Change | Raises |
+Both use [Semantic Versioning](https://semver.org), which has three numbers: major, minor and patch. Once a version is released, it never changes.
+
+For a corpus, raise the number that fits the change:
+
+| Change | Number to raise |
 | --- | --- |
 | A corrected name, place or check | Patch |
 | New concepts, citations or sources | Minor |
-| A corrected or removed id, of a concept or a citation | Major, or minor during 0.x |
+| A corrected or removed id, of a concept or a citation | Major, or minor while the version starts with 0 |
 
-**A version with a suffix, such as `0.3.0-draft.1`, is a draft.** It may hold unchecked places. **A version without one is a release**, and must also meet these rules:
+**A version with a suffix, such as `0.3.0-draft.1`, is a draft.** It may contain unchecked places.
+
+**A version without a suffix, such as `0.3.0`, is a release.** It must also meet these rules:
 
 1. Every concept has at least one citation, and every citation is checked.
-2. Every locator has a `page`, unless the medium is `web`.
-3. Every concept with the prefix `srd-5.2` has a checked citation from an SRD source. Every concept with the prefix `phb-2024`, `dmg-2024` or `mm-2024` has a citation from that book, and a checked entry in `absentFrom` for an SRD source.
-4. No released id has disappeared, unless it is in `formerIds` or the changelog says why.
+2. Every locator has a `page`, unless the source's medium is `web`.
+3. Every concept with the prefix `srd-5.2` has a checked citation from an SRD source.
+4. Every concept with the prefix `phb-2024`, `dmg-2024` or `mm-2024` has a citation from that book. It also has a checked entry in `absentFrom` for an SRD source.
+5. Every id from an earlier release is still there, unless it is listed in `formerIds` or the changelog of the corpus says why it is gone.
 
-A release does not have to wait for everything. Concepts and citations that are not ready are left out of it and stay in the draft, and `scope` says what is missing.
+A release does not have to cover everything. It leaves out whatever has not been checked, and `scope` says what is missing.
 
-## 9. Conformance
+## 9. What a checker does
 
-1. **Structure.** Does the file pass the JSON Schema?
-2. **Consistency.** Does it pass the rules below, which a schema cannot check?
-3. **Release.** If it is a release, does it meet section 8?
+A checker looks at three things and must report each one separately:
 
-A checker must report each one separately, must not repair a file, and must not go online. No checker can tell whether a page is right. That takes a person with the book.
+1. **Structure.** Does the file match the schema?
+2. **Consistency.** Does it follow the rules below, which a schema cannot test?
+3. **Release.** If it is a release, does it meet the rules in section 8?
 
-A consistent corpus meets all of these:
+A checker must not change the file or go online. It cannot tell whether a page is right. Only a person with the book can do that.
 
-1. It is valid JSON in UTF-8. No object repeats a member name.
-2. Concept ids are unique. No `formerIds` entry is also a current id, or is listed twice.
+A consistent corpus follows all of these rules:
+
+1. It is valid JSON in UTF-8, and no object uses the same field name twice.
+2. No two concepts have the same id. An id in `formerIds` is not also a current id, and is not listed twice.
 3. The prefix of every concept id is the `prefix` of a source.
 4. Every `book` is in `sources`.
-5. Citation ids are unique within their concept, and no concept cites the same place twice.
-6. `endPage` comes with a `page` and is higher.
+5. No two citations of one concept have the same id or the same place.
+6. If there is an `endPage`, there is also a `page`, and `endPage` is higher.
 7. A locator in a `web` source has a `url`.
-8. No concept is both cited from a source and absent from it.
-9. No date of a check is in the future.
+8. No concept is both cited from a source and listed as absent from it.
+9. No check has a date in the future.
 
-**Warnings** mark what is probably a mistake: a kind that is not in section 3, an id whose prefix does not fit what `citations` and `absentFrom` say about the SRD, a source that nothing uses, and two concepts with the same name whose ids differ only in the prefix or the last segment. Darkvision as a trait of dwarves and as a trait of elves is not a mistake.
+A checker should also **warn** about things that are probably mistakes:
 
-When a checker is given the previous version too, it should also list every concept that changed, and report a locator that changed while its `checked` stayed the same.
+- a kind that is not in section 3
+- an id whose prefix does not fit what `citations` and `absentFrom` say about the SRD
+- a source that nothing uses
+- two concepts with the same name whose ids differ only in the prefix or the last part
 
-## 10. Use with the other formats
+Some repeated names are correct. Darkvision, for example, is a trait of both dwarves and elves.
 
-**Characters.** An OCJSON record names options by content id. Look the id up in `concepts`, exactly. Homebrew and options outside the corpus will not be found, and that is not an error.
+If a checker is also given the previous version, it should list every concept that changed. It should also report any locator that changed while its `checked` stayed the same.
 
-**Questions.** [Open Rules Question JSON](https://github.com/bmlindsey/open-rules-question-json-5e-2024) (ORQJSON) links a step of an answer to a concept with `ref`, and to a place with `citationId`. This entry in its bindings file connects the two:
+## 10. Using it with other formats
+
+**Characters.** An [Open Character JSON](https://github.com/bmlindsey/open-character-json-5e-2024) file refers to options by id. To find where an option is printed, look for exactly the same id in `concepts`. Homebrew and anything else the corpus does not cover will not be found. That is not an error.
+
+**Questions.** In [Open Rules Question JSON](https://github.com/bmlindsey/open-rules-question-json-5e-2024) (ORQJSON), a step of an answer can point to a concept with `ref` and to a place with `citationId`. A bindings file tells ORQJSON which corpus to use. The entry looks like this:
 
 ```json
 {
@@ -331,18 +385,20 @@ When a checker is given the previous version too, it should also list every conc
 }
 ```
 
-The ORQJSON validator then checks that the `book`, `chapter`, `heading`, `entry` and pages written in a question are the ones listed here, and that the corpus is the `version` that was bound. It does not look at `checked`. A question bank that needs checked places must bind a release.
+The ORQJSON checker then confirms two things. The `book`, `chapter`, `heading`, `entry` and pages in a question must match the ones in the corpus, and the corpus must be the `version` named in the bindings file. It does not look at `checked`, so a set of questions that needs checked places must use a release.
 
-**Coverage.** What to teach, and which questions teach it, belongs to the question bank. It joins its own list to concept ids. Nothing about it is stored here.
+**Teaching topics.** A corpus does not say what to teach or which questions teach it. A set of questions can keep its own list of topics and link it to concept ids.
 
-**Extensions** hold application data under a reverse-DNS name the application controls, such as `com.example.app`. They must not change the meaning of any field.
+**Extensions.** An app may store extra data in `extensions`, under a web-style name that it controls, written in reverse, such as `com.example.app`. Extra data must not change the meaning of any other field.
 
-## 11. What may be published
+## 11. What you may publish
 
-This section describes the project's policy. It is not legal advice.
+This section is a policy, not legal advice.
 
-A corpus holds names, ids, headings, page numbers and the writer's own short notes. It must not hold rules text, tables, stat blocks, art or scans, and neither may its notes. Listing where a rule is printed gives no permission to copy it.
+A corpus may hold names, ids, headings, page numbers and short notes in the writer's own words. It must not hold rules text, tables, stat blocks, art or scans, and notes must not contain them either. Listing where a rule is printed does not give permission to copy the rule.
 
-A corpus that uses material from SRD 5.2.1 must carry the attribution that document asks for, as in section 1. The specification, schema and tools are under the [MIT License](LICENSE). A corpus should state its own `license`.
+A corpus that uses material from SRD 5.2.1 must include the credit that the SRD asks for, as in the example in section 1. A corpus should also state its own `license`.
 
-The format does not use the game's trademarks in its name, and applications should not suggest that its publisher endorses them.
+This specification, the schema and the tools are under the [MIT License](LICENSE).
+
+The name of the format does not use the game's trademarks. Apps that use it should not suggest that the game's publisher endorses them.
