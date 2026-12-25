@@ -157,7 +157,7 @@ For software, the exact pattern is:
 ^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)+$
 ```
 
-### Choosing the prefix
+### The prefix: SRD first
 
 1. If the concept is in the SRD, use `srd-5.2`.
 2. If not, use the prefix of the first 2024 rulebook that prints it, such as `phb-2024`.
@@ -169,13 +169,13 @@ A concept is "in the SRD" only if the rule itself is printed there. A mention of
 
 **A prefix does not give permission to quote.** It only shows which source the id was based on. To see where something is printed, look at `citations` and `absentFrom`.
 
-### Choosing the kind
+### The kind
 
 Use the most exact kind that fits. Use `rule` only when no other kind does.
 
 | Kind | Used for |
 | --- | --- |
-| `class`, `subclass`, `species`, `background`, `feat`, `feature`, `trait`, `option`, `spell`, `spell-school`, `skill`, `tool`, `language`, `weapon`, `armor`, `gear`, `magic-item`, `weapon-group`, `armor-group`, `weapon-property`, `mastery`, `condition`, `damage-type`, `creature-type`, `creature`, `action` | The kinds recommended in OCJSON |
+| Those recommended in OCJSON | `class`, `subclass`, `species`, `background`, `feat`, `feature`, `trait`, `option`, `spell`, `spell-school`, `skill`, `tool`, `language`, `weapon`, `armor`, `gear`, `magic-item`, `weapon-group`, `armor-group`, `weapon-property`, `mastery`, `condition`, `damage-type`, `creature-type`, `creature`, `action` |
 | `area-of-effect`, `attitude`, `hazard` | Rules Glossary entries with that tag. Entries tagged Action or Condition use `action` or `condition` |
 | `ability`, `sense` | The six abilities, and senses such as Darkvision |
 | `rule` | Every other rule or term, such as Cover, Proficiency or Opportunity Attacks |
@@ -186,7 +186,7 @@ For a `rule`, take the name in the id from the Rules Glossary if it has an entry
 
 Some glossary headings have a tag in brackets, such as `Grappled [Condition]`. Leave the tag out of the id and out of `name`.
 
-### Ids are permanent
+### An id does not change
 
 Once an id appears in a release (section 8), it does not change. It stays the same even if a new SRD adds the concept, the book is reprinted, or a better name comes along.
 
