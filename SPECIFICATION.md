@@ -229,11 +229,12 @@ Any other source has a code of the form `prefix:word`, such as `tidebound:harbor
 | `heading` | yes | The nearest heading over the passage |
 | `chapter` | | The chapter |
 | `parents` | | Headings between the chapter and `heading`, the widest first |
-| `entry` | | The row of a table, when the concept is one of several under the heading |
+| `entry` | | The named part under the heading that holds the passage, when the heading covers several |
 | `page`, `endPage` | | First and last page of the passage |
 | `url` | | The same passage online. Required when the medium is `web` |
 
 - **Write chapter and headings exactly as printed**, including a tag in brackets: `Grappled [Condition]`. Applications compare them. Letter case, spacing and the style of quotation marks do not matter.
+- **`entry` is for a name that is not a heading**: a row of a table, a bold name that opens a paragraph, such as a trait of a species, or an item in an errata document. Write it as printed there, even when it is not the name of the concept. An erratum to the Shield may stand under "Armor Table".
 - **`page` is the number printed on the page**, never the position in a PDF viewer. It is the page that holds the passage, even when the heading is on the page before.
 - **Leave `page` out until somebody has looked it up.** Never estimate one. A page from an older index may be kept without `checked`.
 - `endPage` is used only when the passage runs on. Passages in separate places are separate citations.
