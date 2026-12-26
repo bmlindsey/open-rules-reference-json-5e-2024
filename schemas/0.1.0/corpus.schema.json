@@ -89,7 +89,7 @@
         "otherNames": {"description": "Other printed names, for search only.", "type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 1, "uniqueItems": true},
         "citations": {"description": "Where it is printed. May be empty in a draft.", "type": "array", "items": {"$ref": "#/$defs/citation"}},
         "absentFrom": {"description": "Sources that somebody searched without finding it.", "type": "array", "items": {"$ref": "#/$defs/absence"}, "minItems": 1},
-        "formerIds": {"description": "Wrong ids that this one replaced. For migration only.", "type": "array", "items": {"$ref": "#/$defs/conceptId"}, "minItems": 1},
+        "formerIds": {"description": "Old ids that this one replaced. For migration only.", "type": "array", "items": {"$ref": "#/$defs/conceptId"}, "minItems": 1},
         "note": {"$ref": "#/$defs/text", "description": "A short remark for people, in the writer's own words."},
         "extensions": {"$ref": "#/$defs/extensions"}
       },
