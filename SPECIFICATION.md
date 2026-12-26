@@ -231,7 +231,7 @@ For any other source, make a code of the form `prefix:word`, such as `tidebound:
 | `otherNames` | | Other printed names, used only for search |
 | `citations` | yes | Where it is printed (section 6). The list may be empty in a draft |
 | `absentFrom` | | Sources that a person searched without finding it |
-| `formerIds` | | Wrong ids that this one replaced |
+| `formerIds` | | Old ids that this one replaced |
 | `note` | | A short remark, in the writer's own words |
 | `extensions` | | Extra data for a particular app |
 
