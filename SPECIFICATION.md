@@ -188,7 +188,7 @@ Some glossary headings have a tag in brackets, such as `Grappled [Condition]`. L
 
 ### An id does not change
 
-Once an id appears in a release (section 8), it does not change. It stays the same even if a new SRD adds the concept, the book is reprinted, or a better name comes along.
+Before version 1.0.0 of a corpus, an id may still change. List the old id in `formerIds`, or explain the change in the changelog. From 1.0.0 on, an id does not change. It stays the same even if a new SRD adds the concept, the book is reprinted, or a better name comes along.
 
 The only exception is an id that was wrong from the start. It may have been misspelled, or it may have used `phb-2024` for something that was in the SRD. In that case, correct the id and list the old one in `formerIds`. Never use an old id for something else.
 
