@@ -72,6 +72,8 @@ The checker cannot tell whether a page number is right. Only a person with the b
 - [Open Character JSON](https://github.com/bmlindsey/open-character-json-5e-2024) describes characters. It uses the same ids.
 - [Open Rules Question JSON](https://github.com/bmlindsey/open-rules-question-json-5e-2024) describes rules questions with worked answers. An answer can point to the places listed here.
 
+[How the three formats work together](https://github.com/bmlindsey/open-rules-question-json-5e-2024/blob/main/WORKING_TOGETHER.md) explains the connections with a full example.
+
 ## License
 
 This project is free to use under the [MIT License](LICENSE). Material from the SRD is under the Creative Commons Attribution 4.0 license, as credited in the [notice](NOTICE.md).
