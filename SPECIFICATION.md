@@ -241,6 +241,8 @@ For any other source, make a code of the form `prefix:word`, such as `tidebound:
 - Darkvision as a sense and Darkvision as a trait of a species are separate concepts.
 - Magic Initiate is one concept, whichever class list a player picks. A choice made within an option is not a concept of its own.
 
+**Do not make a concept for something that is printed only as a spell's material component.** The spell is the concept. An item that also has its own entry, such as Holy Water, is still a concept.
+
 **Several concepts may point to the same place.** Dwarvish and Elvish are two languages in one table. Sharing a place does not make them the same or connect them.
 
 **`absentFrom`** is a list. Each item must have a `book` and a `checked`, and may have a `note`.
