@@ -8,11 +8,11 @@ It works like the index at the back of a book, in a form that software can read.
 - **the places it is printed**, by book, chapter, heading and page
 - **who checked each place**, if anyone has, with the date and the copy of the book
 
-It tells you where to read a rule, not what the rule says. You still need the book or the free [System Reference Document (SRD)](https://www.dndbeyond.com/srd) for that.
+It tells you where to read a rule, not what the rule says. You still need the book for that.
 
 ## What it looks like
 
-This entry says that the Grappled condition is on page 182 of the SRD:
+This entry says that the Grappled condition is on page 367 of the *Player's Handbook*:
 
 ```json
 {
@@ -20,17 +20,17 @@ This entry says that the Grappled condition is on page 182 of the SRD:
   "name": "Grappled",
   "citations": [
     {
-      "id": "srd-glossary",
+      "id": "phb-glossary",
       "locator": {
-        "book": "srd-5.2.1",
+        "book": "phb-2024",
         "chapter": "Rules Glossary",
         "heading": "Grappled [Condition]",
-        "page": 182
+        "page": 367
       },
       "checked": {
         "date": "2026-12-25",
         "by": "Example Reviewer",
-        "against": "PDF, version 5.2.1"
+        "against": "first printing"
       }
     }
   ]
@@ -76,6 +76,6 @@ The checker cannot tell whether a page number is right. Only a person with the b
 
 ## License
 
-This project is free to use under the [MIT License](LICENSE). Material from the SRD is under the Creative Commons Attribution 4.0 license, as credited in the [notice](NOTICE.md).
+This project is free to use under the [MIT License](LICENSE). The [notice](NOTICE.md) says what it uses from the books.
 
 This is an independent, unofficial project. It is compatible with fifth edition.

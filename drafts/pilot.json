@@ -7,19 +7,7 @@
   "name": "Sample rules reference",
   "scope": "A sample of 24 rules, spells, feats and other entries. Everything else in the rules is left out.",
   "license": "MIT",
-  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "sources": {
-    "srd-5.2.1": {
-      "name": "System Reference Document 5.2.1",
-      "medium": "pdf",
-      "prefix": "5e-2024",
-      "publisher": "Wizards of the Coast LLC",
-      "published": 2025,
-      "version": "5.2.1",
-      "url": "https://www.dndbeyond.com/srd",
-      "license": "CC-BY-4.0",
-      "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
-    },
     "phb-2024": {
       "name": "Player's Handbook (2024)",
       "medium": "print",
@@ -42,18 +30,6 @@
       "name": "Ability Check",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Ability Check",
-            "page": 176
-          }
-        },
-        {
           "id": "phb-glossary",
           "locator": {
             "book": "phb-2024",
@@ -63,18 +39,6 @@
             ],
             "heading": "Ability Check",
             "page": 360
-          }
-        },
-        {
-          "id": "srd-play",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Playing the Game",
-            "parents": [
-              "D20 Tests"
-            ],
-            "heading": "Ability Checks",
-            "page": 6
           }
         },
         {
@@ -97,18 +61,6 @@
       "name": "Advantage",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Advantage",
-            "page": 176
-          }
-        },
-        {
           "id": "phb-glossary",
           "locator": {
             "book": "phb-2024",
@@ -118,19 +70,6 @@
             ],
             "heading": "Advantage",
             "page": 360
-          }
-        },
-        {
-          "id": "srd-play",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Playing the Game",
-            "parents": [
-              "D20 Tests"
-            ],
-            "heading": "Advantage/Disadvantage",
-            "page": 7,
-            "endPage": 8
           }
         },
         {
@@ -153,18 +92,6 @@
       "name": "Proficiency",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Proficiency",
-            "page": 186
-          }
-        },
-        {
           "id": "phb-glossary",
           "locator": {
             "book": "phb-2024",
@@ -174,16 +101,6 @@
             ],
             "heading": "Proficiency",
             "page": 372
-          }
-        },
-        {
-          "id": "srd-play",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Playing the Game",
-            "heading": "Proficiency",
-            "page": 8,
-            "endPage": 9
           }
         },
         {
@@ -203,18 +120,6 @@
       "name": "Prone",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Prone [Condition]",
-            "page": 186
-          }
-        },
-        {
           "id": "phb-glossary",
           "locator": {
             "book": "phb-2024",
@@ -233,18 +138,6 @@
       "name": "Hide",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Hide [Action]",
-            "page": 183
-          }
-        },
-        {
           "id": "phb-glossary",
           "locator": {
             "book": "phb-2024",
@@ -257,17 +150,6 @@
           }
         },
         {
-          "id": "srd-play-actions",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Playing the Game",
-            "heading": "Actions",
-            "entry": "Hide",
-            "page": 10
-          },
-          "covers": "A summary in a table; the full rule is in the glossary"
-        },
-        {
           "id": "phb-play-actions",
           "locator": {
             "book": "phb-2024",
@@ -277,19 +159,6 @@
             "page": 15
           },
           "covers": "A summary in a table; the full rule is in the glossary"
-        },
-        {
-          "id": "srd-play-hiding",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Playing the Game",
-            "parents": [
-              "Exploration"
-            ],
-            "heading": "Hiding",
-            "page": 11
-          },
-          "covers": "When hiding is possible"
         },
         {
           "id": "phb-play-hiding",
@@ -321,18 +190,6 @@
       "name": "Unarmed Strike",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Unarmed Strike",
-            "page": 190
-          }
-        },
-        {
           "id": "phb-glossary",
           "locator": {
             "book": "phb-2024",
@@ -350,18 +207,6 @@
       "id": "5e-2024:area-of-effect/sphere",
       "name": "Sphere",
       "citations": [
-        {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Sphere [Area of Effect]",
-            "page": 188
-          }
-        },
         {
           "id": "phb-glossary",
           "locator": {
@@ -381,18 +226,6 @@
       "name": "Burning",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Burning [Hazard]",
-            "page": 178
-          }
-        },
-        {
           "id": "phb-glossary",
           "locator": {
             "book": "phb-2024",
@@ -411,18 +244,6 @@
       "name": "Darkvision",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Rules Glossary",
-            "parents": [
-              "Rules Definitions"
-            ],
-            "heading": "Darkvision",
-            "page": 180
-          }
-        },
-        {
           "id": "phb-glossary",
           "locator": {
             "book": "phb-2024",
@@ -440,20 +261,6 @@
       "id": "5e-2024:skill/stealth",
       "name": "Stealth",
       "citations": [
-        {
-          "id": "srd-play",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Playing the Game",
-            "parents": [
-              "Proficiency",
-              "Skill Proficiencies"
-            ],
-            "heading": "Skills",
-            "entry": "Stealth",
-            "page": 9
-          }
-        },
         {
           "id": "phb-play",
           "locator": {
@@ -474,22 +281,6 @@
       "id": "5e-2024:language/elvish",
       "name": "Elvish",
       "citations": [
-        {
-          "id": "srd-creation",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Character Creation",
-            "parents": [
-              "Create Your Character",
-              "Step 2: Character Origin",
-              "Choose Languages"
-            ],
-            "heading": "Standard Languages",
-            "entry": "Elvish",
-            "page": 20
-          },
-          "covers": "The language as a choice, without its origin"
-        },
         {
           "id": "phb-creation",
           "locator": {
@@ -512,20 +303,6 @@
       "name": "Darkvision",
       "citations": [
         {
-          "id": "srd-origins",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Character Origins",
-            "parents": [
-              "Character Species",
-              "Species Descriptions"
-            ],
-            "heading": "Dwarf",
-            "entry": "Darkvision",
-            "page": 84
-          }
-        },
-        {
           "id": "phb-origins",
           "locator": {
             "book": "phb-2024",
@@ -546,19 +323,6 @@
       "name": "Vex",
       "citations": [
         {
-          "id": "srd-equipment",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Equipment",
-            "parents": [
-              "Weapons",
-              "Mastery Properties"
-            ],
-            "heading": "Vex",
-            "page": 90
-          }
-        },
-        {
           "id": "phb-equipment",
           "locator": {
             "book": "phb-2024",
@@ -578,20 +342,6 @@
       "name": "Shield",
       "citations": [
         {
-          "id": "srd-equipment-armor",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Equipment",
-            "parents": [
-              "Armor"
-            ],
-            "heading": "Armor",
-            "entry": "Shield",
-            "page": 92
-          },
-          "covers": "Price, weight and Armor Class bonus"
-        },
-        {
           "id": "phb-equipment-armor",
           "locator": {
             "book": "phb-2024",
@@ -604,20 +354,6 @@
             "page": 219
           },
           "covers": "Price, weight and Armor Class bonus"
-        },
-        {
-          "id": "srd-equipment-shield",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Equipment",
-            "parents": [
-              "Armor",
-              "Armor Training"
-            ],
-            "heading": "Shield",
-            "page": 92
-          },
-          "covers": "The need for training"
         },
         {
           "id": "phb-equipment-shield",
@@ -650,18 +386,6 @@
       "name": "Shield",
       "citations": [
         {
-          "id": "srd-spells",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Spells",
-            "parents": [
-              "Spell Descriptions"
-            ],
-            "heading": "Shield",
-            "page": 161
-          }
-        },
-        {
           "id": "phb-spells",
           "locator": {
             "book": "phb-2024",
@@ -679,18 +403,6 @@
       "id": "5e-2024:spell/flaming-sphere",
       "name": "Flaming Sphere",
       "citations": [
-        {
-          "id": "srd-spells",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Spells",
-            "parents": [
-              "Spell Descriptions"
-            ],
-            "heading": "Flaming Sphere",
-            "page": 132
-          }
-        },
         {
           "id": "phb-spells",
           "locator": {
@@ -713,26 +425,12 @@
           },
           "covers": "A correction to the school of magic"
         }
-      ],
-      "note": "SRD 5.2.1 does not include the errata version 2.0 correction, so the SRD and the corrected handbook name different schools of magic."
+      ]
     },
     {
       "id": "5e-2024:feat/archery",
       "name": "Archery",
       "citations": [
-        {
-          "id": "srd-feats",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Feats",
-            "parents": [
-              "Feat Descriptions",
-              "Fighting Style Feats"
-            ],
-            "heading": "Archery",
-            "page": 87
-          }
-        },
         {
           "id": "phb-feats",
           "locator": {
@@ -753,19 +451,6 @@
       "name": "Magic Initiate",
       "citations": [
         {
-          "id": "srd-feats",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Feats",
-            "parents": [
-              "Feat Descriptions",
-              "Origin Feats"
-            ],
-            "heading": "Magic Initiate",
-            "page": 87
-          }
-        },
-        {
           "id": "phb-feats",
           "locator": {
             "book": "phb-2024",
@@ -784,19 +469,6 @@
       "id": "5e-2024:feat/grappler",
       "name": "Grappler",
       "citations": [
-        {
-          "id": "srd-feats",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Feats",
-            "parents": [
-              "Feat Descriptions",
-              "General Feats"
-            ],
-            "heading": "Grappler",
-            "page": 87
-          }
-        },
         {
           "id": "phb-feats",
           "locator": {
@@ -827,19 +499,6 @@
       "name": "Second Wind",
       "citations": [
         {
-          "id": "srd-classes",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Classes",
-            "parents": [
-              "Fighter",
-              "Fighter Class Features"
-            ],
-            "heading": "Level 1: Second Wind",
-            "page": 48
-          }
-        },
-        {
           "id": "phb-classes",
           "locator": {
             "book": "phb-2024",
@@ -858,19 +517,6 @@
       "id": "5e-2024:option/eldritch-invocations/agonizing-blast",
       "name": "Agonizing Blast",
       "citations": [
-        {
-          "id": "srd-classes",
-          "locator": {
-            "book": "srd-5.2.1",
-            "chapter": "Classes",
-            "parents": [
-              "Warlock",
-              "Eldritch Invocation Options"
-            ],
-            "heading": "Agonizing Blast",
-            "page": 72
-          }
-        },
         {
           "id": "phb-classes",
           "locator": {
@@ -903,16 +549,6 @@
             "page": 201
           }
         }
-      ],
-      "absentFrom": [
-        {
-          "book": "srd-5.2.1",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
-          }
-        }
       ]
     },
     {
@@ -933,16 +569,6 @@
             "page": 122
           }
         }
-      ],
-      "absentFrom": [
-        {
-          "book": "srd-5.2.1",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
-          }
-        }
       ]
     },
     {
@@ -961,16 +587,6 @@
             ],
             "heading": "Beast of the Land",
             "page": 123
-          }
-        }
-      ],
-      "absentFrom": [
-        {
-          "book": "srd-5.2.1",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         }
       ]

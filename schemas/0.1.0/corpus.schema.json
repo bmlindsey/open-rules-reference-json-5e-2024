@@ -24,7 +24,6 @@
       "type": "object",
       "propertyNames": {"$ref": "#/$defs/bookCode"},
       "properties": {
-        "srd-5.2.1": {"properties": {"prefix": {"const": "5e-2024"}}},
         "phb-2024": {"properties": {"prefix": {"const": "5e-2024"}}},
         "dmg-2024": {"properties": {"prefix": {"const": "5e-2024"}}},
         "mm-2024": {"properties": {"prefix": {"const": "5e-2024"}}},
@@ -53,7 +52,7 @@
     "bookCode": {
       "description": "One of the fixed codes, or prefix:word for any other source.",
       "type": "string",
-      "pattern": "^(?:srd-5\\.2\\.1|phb-2024|dmg-2024|mm-2024|basic-rules-2024|[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*)$"
+      "pattern": "^(?:phb-2024|dmg-2024|mm-2024|basic-rules-2024|[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*)$"
     },
     "extensions": {
       "description": "Application data, under a reverse-DNS name the application controls. Must not change the meaning of any other field.",

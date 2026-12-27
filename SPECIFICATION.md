@@ -22,7 +22,6 @@ This document is for anyone who wants to read, make or use one of these files. I
 | Citation | One place where a concept is printed |
 | Locator | The part of a citation that gives the book, chapter, heading and page |
 | Prefix | The part of an id before the colon, such as `5e-2024` |
-| SRD | The System Reference Document, a free document with part of the rules |
 | Errata | A publisher's list of corrections to a book |
 | Checker | A program that looks for mistakes in a corpus |
 
@@ -60,10 +59,9 @@ Here is a small but complete corpus:
   "version": "0.1.0-draft.1",
   "name": "Example corpus",
   "scope": "Four concepts that show the format. Everything else is left out.",
-  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "sources": {
-    "srd-5.2.1": { "name": "System Reference Document 5.2.1", "medium": "pdf", "prefix": "5e-2024", "license": "CC-BY-4.0", "url": "https://www.dndbeyond.com/srd" },
-    "phb-2024": { "name": "Player's Handbook (2024)", "medium": "print", "prefix": "5e-2024", "published": 2024 }
+    "phb-2024": { "name": "Player's Handbook (2024)", "medium": "print", "prefix": "5e-2024", "published": 2024 },
+    "errata:phb-2024": { "name": "Player's Handbook errata", "medium": "pdf", "version": "2.0" }
   },
   "concepts": [
     {
@@ -71,16 +69,15 @@ Here is a small but complete corpus:
       "name": "Ability Check",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": { "book": "srd-5.2.1", "chapter": "Rules Glossary", "heading": "Ability Check", "page": 176 },
-          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
+          "id": "phb-glossary",
+          "locator": { "book": "phb-2024", "chapter": "Rules Glossary", "heading": "Ability Check", "page": 360 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
         },
         {
-          "id": "srd-play",
-          "locator": { "book": "srd-5.2.1", "chapter": "Playing the Game", "heading": "Ability Checks", "page": 6 },
-          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
-        },
-        { "id": "phb-glossary", "locator": { "book": "phb-2024", "chapter": "Rules Glossary", "heading": "Ability Check" } }
+          "id": "phb-play",
+          "locator": { "book": "phb-2024", "chapter": "Playing the Game", "heading": "Ability Checks", "page": 10, "endPage": 11 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
+        }
       ]
     },
     {
@@ -88,9 +85,9 @@ Here is a small but complete corpus:
       "name": "Grappled",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": { "book": "srd-5.2.1", "chapter": "Rules Glossary", "heading": "Grappled [Condition]", "page": 182 },
-          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
+          "id": "phb-glossary",
+          "locator": { "book": "phb-2024", "chapter": "Rules Glossary", "heading": "Grappled [Condition]", "page": 367 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
         }
       ]
     },
@@ -99,9 +96,9 @@ Here is a small but complete corpus:
       "name": "Archery",
       "citations": [
         {
-          "id": "srd-feats",
-          "locator": { "book": "srd-5.2.1", "chapter": "Feats", "parents": ["Feat Descriptions", "Fighting Style Feats"], "heading": "Archery", "page": 87 },
-          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
+          "id": "phb-feats",
+          "locator": { "book": "phb-2024", "chapter": "Feats", "parents": ["Feat Descriptions", "Fighting Style Feats"], "heading": "Archery", "page": 209 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
         }
       ]
     },
@@ -112,14 +109,14 @@ Here is a small but complete corpus:
         { "id": "phb-feats", "locator": { "book": "phb-2024", "chapter": "Feats", "heading": "Lucky" } }
       ],
       "absentFrom": [
-        { "book": "srd-5.2.1", "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" } }
+        { "book": "errata:phb-2024", "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 2.0" } }
       ]
     }
   ]
 }
 ```
 
-The reviewer in this example is made up, but the SRD pages are real. Nobody has checked the two *Player's Handbook* citations, so they have no `page` and no `checked`.
+The reviewer in this example is made up, but the pages are real. Nobody has checked the citation for Lucky, so it has no `page` and no `checked`. `absentFrom` says that the errata does not mention Lucky.
 
 ## 2. Main ideas
 
@@ -127,7 +124,7 @@ The reviewer in this example is made up, but the SRD pages are real. Nobody has 
 
 **Unchecked places are marked as unchecked.** A citation without `checked` is only a lead. An app that shows one must say that it is unconfirmed.
 
-**A missing field means "not stated".** It never means no, none or zero, and `null` is not used. For example, a concept without an SRD citation might still be in the SRD. Only `absentFrom` says that it is not.
+**A missing field means "not stated".** It never means no, none or zero, and `null` is not used. For example, a concept without a citation from the *Dungeon Master's Guide* might still be in that book. Only `absentFrom` says that it is not.
 
 **Software must not guess.** If an id is not found, the answer is "not found". Software must not pick something with a similar name instead. Names are for people and for search.
 
@@ -159,7 +156,7 @@ For software, the exact pattern is:
 
 ### The prefix: whose rules they are
 
-- For anything in the core books of the 2024 rules, use `5e-2024`. The core books are the five in the table in section 4.
+- For anything in the core books of the 2024 rules, use `5e-2024`. The core books are the four in the table in section 4.
 - For homebrew and other publishers, use a prefix of your own.
 
 This applies to general rules as well as to character options. An ability check, for example, is `5e-2024:rule/ability-check`, and the Lucky feat is `5e-2024:feat/lucky`.
@@ -211,17 +208,15 @@ These book codes are fixed, so that every file uses the same ones:
 
 | Book code | Id prefix | Source |
 | --- | --- | --- |
-| `srd-5.2.1` | `5e-2024` | System Reference Document 5.2.1 |
 | `phb-2024` | `5e-2024` | Player's Handbook (2024) |
 | `dmg-2024` | `5e-2024` | Dungeon Master's Guide (2024) |
 | `mm-2024` | `5e-2024` | Monster Manual (2024 rules, published 2025) |
 | `basic-rules-2024` | `5e-2024` | Basic Rules (2024), online |
 
-A corpus may cite any of these books. It does not have to cite the SRD or search it.
+A corpus may cite any of these books. It does not have to cite or search all of them.
 
 For any other source, make a code of the form `prefix:word`, such as `tidebound:harbor-guide`. Its `prefix`, if it has one, must not be `5e-2024`.
 
-- **SRD versions:** the book code names the exact version, but an id does not. SRD 5.2.2, for example, would be a new source with the same prefix. The ids would stay the same, and a place in it would be a new citation.
 - **Printings:** all printings of a book share one code. `checked` says which printing a person looked at. If a later printing moves a passage, correct the page and check it again.
 - **Errata:** an errata document is a source of its own, such as `errata:phb-2024`. A concept that it changes has a citation for the errata as well as for the original place.
 
@@ -284,7 +279,7 @@ For any other source, make a code of the form `prefix:word`, such as `tidebound:
 
 The id should be easy to read and should stay true if the page changes. Make it from these parts, joined with hyphens:
 
-1. the book, such as `phb` or `srd`
+1. the book, such as `phb` or `dmg`
 2. the chapter, in a word or two, such as `glossary` for "Rules Glossary" or `play` for "Playing the Game"
 3. the name of the passage, if the book and chapter are not enough to tell it apart
 
@@ -315,7 +310,7 @@ If you correct a heading or page, keep the id, because it is still the same pass
 
 - A program may suggest places, but only a person can check one.
 - **If a locator or `covers` changes, the old `checked` must be removed or replaced.**
-- Each check is for one place only. Checking the SRD says nothing about the *Player's Handbook*.
+- Each check is for one place only. Checking the *Player's Handbook* says nothing about its errata.
 - A check does not give permission to quote. Whoever publishes a quotation is responsible for that decision.
 
 ## 8. Versions, drafts and releases
@@ -407,7 +402,7 @@ This section is a policy, not legal advice.
 
 A corpus may hold names, ids, headings, page numbers and short notes in the writer's own words. It must not hold rules text, tables, stat blocks, art or scans, and notes must not contain them either. Listing where a rule is printed does not give permission to copy the rule.
 
-A corpus that uses material from SRD 5.2.1 must include the credit that the SRD asks for, as in the example in section 1. A corpus should also state its own `license`.
+A corpus that uses material under an open license must include the credit that the license asks for, in `attribution`. A corpus should also state its own `license`.
 
 This specification, the schema and the tools are under the [MIT License](LICENSE).
 
