@@ -30,8 +30,6 @@ from jsonschema import Draft202012Validator, ValidationError, validators
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schemas" / "0.1.0" / "corpus.schema.json"
 CASES = ROOT / "tests" / "cases.json"
-SRD = "srd-5.2"
-RULEBOOKS = ("phb-2024", "dmg-2024", "mm-2024")
 KINDS = set("""
     class subclass species background feat feature trait option spell spell-school skill tool language weapon armor gear
     magic-item weapon-group armor-group weapon-property mastery condition damage-type creature-type creature action
@@ -94,15 +92,11 @@ def is_release(doc):
     return "-" not in doc["version"].partition("+")[0]
 
 
-def srd_codes(doc):
-    return {code for code, source in doc["sources"].items() if source.get("prefix") == SRD}
-
-
 def consistency(doc):
     """Return (problems, warnings) for a corpus that has passed the schema."""
     problems, warnings = [], []
     sources, concepts = doc["sources"], doc["concepts"]
-    prefixes, srd = {source.get("prefix") for source in sources.values()}, srd_codes(doc)
+    prefixes = {source.get("prefix") for source in sources.values()}
     # The latest date anywhere on Earth, so that a check made today is never in the future
     today = (datetime.now(timezone.utc) + timedelta(hours=14)).date().isoformat()
     current, former, names, used = {}, {}, {}, set()
@@ -156,11 +150,6 @@ def consistency(doc):
             check(book not in cited, f"{here}/book", f"'{book}' is also cited")
             check(absence["checked"]["date"] <= today, f"{here}/checked/date", "is in the future")
         used |= cited | absent
-
-        if prefix == SRD:
-            expect(not absent & srd or cited & srd, f"{path}/id", "has the SRD prefix, but the SRD does not contain it")
-        else:
-            expect(not cited & srd, f"{path}/id", "is cited from the SRD, but does not have the SRD prefix")
     for code in sources:
         expect(code in used, f"/sources/{code}", "nothing uses this source")
     return problems, warnings
@@ -168,26 +157,19 @@ def consistency(doc):
 
 def release(doc):
     """Return what keeps a consistent corpus from being a release."""
-    problems, srd = [], srd_codes(doc)
+    problems = []
 
     def check(ok, path, message):
         if not ok:
             problems.append(f"{path}: {message}")
 
     for index, concept in enumerate(doc["concepts"]):
-        path, (prefix, _) = f"/concepts/{index}", split_id(concept["id"])
-        cited = {citation["locator"]["book"] for citation in concept["citations"]}
-        check(cited, f"{path}/citations", "is empty")
+        path = f"/concepts/{index}"
+        check(concept["citations"], f"{path}/citations", "is empty")
         for number, citation in enumerate(concept["citations"]):
             here, locator = f"{path}/citations/{number}", citation["locator"]
             check("checked" in citation, here, "is not checked")
             check("page" in locator or doc["sources"][locator["book"]]["medium"] == "web", f"{here}/locator", "has no page")
-        if prefix == SRD:
-            check(cited & srd, path, "has the SRD prefix and no citation from the SRD")
-        elif prefix in RULEBOOKS:
-            check(prefix in cited, path, f"has no citation from '{prefix}'")
-            absent = {absence["book"] for absence in concept.get("absentFrom", [])}
-            check(absent & srd, path, "nobody has checked that the SRD lacks it")
     return problems
 
 

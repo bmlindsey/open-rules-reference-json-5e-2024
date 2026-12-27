@@ -1,0 +1,41 @@
+{
+  "format": "orrjson",
+  "schemaVersion": "0.1.0",
+  "ruleset": "5e-2024",
+  "id": "checked-corpus",
+  "version": "0.1.0-draft.1",
+  "name": "Checked corpus for tests",
+  "scope": "Two concepts for testing the release rules. The reviewer is made up. Everything else is left out.",
+  "sources": {
+    "phb-2024": { "name": "Player's Handbook (2024)", "medium": "print", "prefix": "5e-2024", "published": 2024 }
+  },
+  "concepts": [
+    {
+      "id": "5e-2024:rule/ability-check",
+      "name": "Ability Check",
+      "citations": [
+        {
+          "id": "phb-glossary",
+          "locator": { "book": "phb-2024", "chapter": "Rules Glossary", "heading": "Ability Check", "page": 360 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
+        },
+        {
+          "id": "phb-play",
+          "locator": { "book": "phb-2024", "chapter": "Playing the Game", "heading": "Ability Checks", "page": 10, "endPage": 11 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
+        }
+      ]
+    },
+    {
+      "id": "5e-2024:feat/lucky",
+      "name": "Lucky",
+      "citations": [
+        {
+          "id": "phb-feats",
+          "locator": { "book": "phb-2024", "chapter": "Feats", "heading": "Lucky", "page": 201 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
+        }
+      ]
+    }
+  ]
+}

@@ -21,7 +21,7 @@ This document is for anyone who wants to read, make or use one of these files. I
 | Source | A book, document or website |
 | Citation | One place where a concept is printed |
 | Locator | The part of a citation that gives the book, chapter, heading and page |
-| Prefix | The part of an id before the colon, such as `srd-5.2` |
+| Prefix | The part of an id before the colon, such as `5e-2024` |
 | SRD | The System Reference Document, a free document with part of the rules |
 | Errata | A publisher's list of corrections to a book |
 | Checker | A program that looks for mistakes in a corpus |
@@ -62,12 +62,12 @@ Here is a small but complete corpus:
   "scope": "Four concepts that show the format. Everything else is left out.",
   "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "sources": {
-    "srd-5.2.1": { "name": "System Reference Document 5.2.1", "medium": "pdf", "prefix": "srd-5.2", "license": "CC-BY-4.0", "url": "https://www.dndbeyond.com/srd" },
-    "phb-2024": { "name": "Player's Handbook (2024)", "medium": "print", "prefix": "phb-2024", "published": 2024 }
+    "srd-5.2.1": { "name": "System Reference Document 5.2.1", "medium": "pdf", "prefix": "5e-2024", "license": "CC-BY-4.0", "url": "https://www.dndbeyond.com/srd" },
+    "phb-2024": { "name": "Player's Handbook (2024)", "medium": "print", "prefix": "5e-2024", "published": 2024 }
   },
   "concepts": [
     {
-      "id": "srd-5.2:rule/ability-check",
+      "id": "5e-2024:rule/ability-check",
       "name": "Ability Check",
       "citations": [
         {
@@ -84,7 +84,7 @@ Here is a small but complete corpus:
       ]
     },
     {
-      "id": "srd-5.2:condition/grappled",
+      "id": "5e-2024:condition/grappled",
       "name": "Grappled",
       "citations": [
         {
@@ -95,21 +95,21 @@ Here is a small but complete corpus:
       ]
     },
     {
-      "id": "srd-5.2:feat/archery",
+      "id": "5e-2024:feat/archery",
       "name": "Archery",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-feats",
           "locator": { "book": "srd-5.2.1", "chapter": "Feats", "parents": ["Feat Descriptions", "Fighting Style Feats"], "heading": "Archery", "page": 87 },
           "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
         }
       ]
     },
     {
-      "id": "phb-2024:feat/lucky",
+      "id": "5e-2024:feat/lucky",
       "name": "Lucky",
       "citations": [
-        { "id": "phb", "locator": { "book": "phb-2024", "chapter": "Feats", "heading": "Lucky" } }
+        { "id": "phb-feats", "locator": { "book": "phb-2024", "chapter": "Feats", "heading": "Lucky" } }
       ],
       "absentFrom": [
         { "book": "srd-5.2.1", "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" } }
@@ -139,17 +139,17 @@ The reviewer in this example is made up, but the SRD pages are real. Nobody has 
 
 ### How an id is built
 
-An id has the form `prefix:kind/name`. Some ids have extra parts, such as `srd-5.2:feature/fighter/second-wind`.
+An id has the form `prefix:kind/name`. Some ids have extra parts, such as `5e-2024:feature/fighter/second-wind`.
 
-| Part | In `srd-5.2:condition/grappled` | Meaning |
+| Part | In `5e-2024:condition/grappled` | Meaning |
 | --- | --- | --- |
-| Prefix | `srd-5.2` | The source the id is based on |
+| Prefix | `5e-2024` | Whose rules they are |
 | Kind | `condition` | What sort of thing it is |
 | Name | `grappled` | Its name, in lowercase with hyphens |
 
 [Open Character JSON](https://github.com/bmlindsey/open-character-json-5e-2024) (OCJSON) uses the same ids, so the same thing must have the same id in both formats. Section 3 of the OCJSON specification explains how to turn a name into an id and which extra parts to use. In ORRJSON, that advice is required.
 
-If the OCJSON specification itself uses an id, keep that id. For example, Unarmed Strike is `srd-5.2:action/unarmed-strike`, even though the Rules Glossary does not label it as an action.
+If the OCJSON specification itself uses an id, keep that id. For example, Unarmed Strike is `5e-2024:action/unarmed-strike`, even though the Rules Glossary does not label it as an action.
 
 For software, the exact pattern is:
 
@@ -157,17 +157,18 @@ For software, the exact pattern is:
 ^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)+$
 ```
 
-### The prefix: SRD first
+### The prefix: whose rules they are
 
-1. If the concept is in the SRD, use `srd-5.2`.
-2. If not, use the prefix of the first 2024 rulebook that prints it, such as `phb-2024`.
-3. For homebrew and other publishers, use a prefix of your own.
+- For anything in the core books of the 2024 rules, use `5e-2024`. The core books are the five in the table in section 4.
+- For homebrew and other publishers, use a prefix of your own.
 
-This applies to general rules as well as to character options. An ability check, for example, is `srd-5.2:rule/ability-check`.
+This applies to general rules as well as to character options. An ability check, for example, is `5e-2024:rule/ability-check`, and the Lucky feat is `5e-2024:feat/lucky`.
 
-A concept is "in the SRD" only if the rule itself is printed there. A mention of its name is not enough. If the SRD prints only part of the rule, the prefix is still `srd-5.2`, and `covers` in the citation says which part.
+**The prefix does not say which book prints something, and it does not give permission to quote.** To see where something is printed, look at `citations` and `absentFrom`.
 
-**A prefix does not give permission to quote.** It only shows which source the id was based on. To see where something is printed, look at `citations` and `absentFrom`.
+### The name
+
+If the concept is in the *Player's Handbook*, take its name from there. Otherwise, take it from the core book that prints it.
 
 ### The kind
 
@@ -188,9 +189,9 @@ Some glossary headings have a tag in brackets, such as `Grappled [Condition]`. L
 
 ### An id does not change
 
-Before version 1.0.0 of a corpus, an id may still change. List the old id in `formerIds`, or explain the change in the changelog. From 1.0.0 on, an id does not change. It stays the same even if a new SRD adds the concept, the book is reprinted, or a better name comes along.
+Before version 1.0.0 of a corpus, an id may still change. List the old id in `formerIds`, or explain the change in the changelog. From 1.0.0 on, an id does not change. It stays the same even if another book prints the concept, the book is reprinted, or a better name comes along.
 
-The only exception is an id that was wrong from the start. It may have been misspelled, or it may have used `phb-2024` for something that was in the SRD. In that case, correct the id and list the old one in `formerIds`. Never use an old id for something else.
+The only exception is an id that was wrong from the start. It may have been misspelled, or have had the wrong kind. In that case, correct the id and list the old one in `formerIds`. Never use an old id for something else.
 
 ## 4. Sources
 
@@ -210,15 +211,17 @@ These book codes are fixed, so that every file uses the same ones:
 
 | Book code | Id prefix | Source |
 | --- | --- | --- |
-| `srd-5.2.1` | `srd-5.2` | System Reference Document 5.2.1 |
-| `phb-2024` | `phb-2024` | Player's Handbook (2024) |
-| `dmg-2024` | `dmg-2024` | Dungeon Master's Guide (2024) |
-| `mm-2024` | `mm-2024` | Monster Manual (2024 rules, published 2025) |
-| `basic-rules-2024` | none | Basic Rules (2024), online |
+| `srd-5.2.1` | `5e-2024` | System Reference Document 5.2.1 |
+| `phb-2024` | `5e-2024` | Player's Handbook (2024) |
+| `dmg-2024` | `5e-2024` | Dungeon Master's Guide (2024) |
+| `mm-2024` | `5e-2024` | Monster Manual (2024 rules, published 2025) |
+| `basic-rules-2024` | `5e-2024` | Basic Rules (2024), online |
 
-For any other source, make a code of the form `prefix:word`, such as `tidebound:harbor-guide`.
+A corpus may cite any of these books. It does not have to cite the SRD or search it.
 
-- **SRD versions:** the book code names the exact version, but the id prefix does not. SRD 5.2.2, for example, would be a new source that still has the prefix `srd-5.2`. The ids would stay the same, and each concept would get a new citation once a person had looked it up there.
+For any other source, make a code of the form `prefix:word`, such as `tidebound:harbor-guide`. Its `prefix`, if it has one, must not be `5e-2024`.
+
+- **SRD versions:** the book code names the exact version, but an id does not. SRD 5.2.2, for example, would be a new source with the same prefix. The ids would stay the same, and a place in it would be a new citation.
 - **Printings:** all printings of a book share one code. `checked` says which printing a person looked at. If a later printing moves a passage, correct the page and check it again.
 - **Errata:** an errata document is a source of its own, such as `errata:phb-2024`. A concept that it changes has a citation for the errata as well as for the original place.
 
@@ -227,7 +230,7 @@ For any other source, make a code of the form `prefix:word`, such as `tidebound:
 | Field | Required | What it holds |
 | --- | --- | --- |
 | `id` | yes | The id (section 3) |
-| `name` | yes | The name as printed in the source that the prefix stands for |
+| `name` | yes | The printed name (section 3) |
 | `otherNames` | | Other printed names, used only for search |
 | `citations` | yes | Where it is printed (section 6). The list may be empty in a draft |
 | `absentFrom` | | Sources that a person searched without finding it |
@@ -279,7 +282,15 @@ For any other source, make a code of the form `prefix:word`, such as `tidebound:
 
 ### The citation's id
 
-Pick a name that says which passage it is and stays true if the page changes, such as `phb`, `phb-glossary` or `srd-play`. It may have up to 100 letters, digits, dots, underscores and hyphens, and must start with a letter or digit. The order of the citations has no meaning.
+The id should be easy to read and should stay true if the page changes. Make it from these parts, joined with hyphens:
+
+1. the book, such as `phb` or `srd`
+2. the chapter, in a word or two, such as `glossary` for "Rules Glossary" or `play` for "Playing the Game"
+3. the name of the passage, if the book and chapter are not enough to tell it apart
+
+Examples are `phb-glossary`, `phb-play` and `phb-play-they-dont-stack`.
+
+A citation id may have up to 100 letters, digits, dots, underscores and hyphens, and must start with a letter or digit. The order of the citations has no meaning.
 
 If you correct a heading or page, keep the id, because it is still the same passage. A different passage needs a new id. Once an id has been in a release, never use it for another passage.
 
@@ -330,9 +341,7 @@ For a corpus, raise the number that fits the change:
 
 1. Every concept has at least one citation, and every citation is checked.
 2. Every locator has a `page`, unless the source's medium is `web`.
-3. Every concept with the prefix `srd-5.2` has a checked citation from an SRD source.
-4. Every concept with the prefix `phb-2024`, `dmg-2024` or `mm-2024` has a citation from that book. It also has a checked entry in `absentFrom` for an SRD source.
-5. Every id from an earlier release is still there, unless it is listed in `formerIds` or the changelog of the corpus says why it is gone.
+3. Every id from an earlier release is still there, unless it is listed in `formerIds` or the changelog of the corpus says why it is gone.
 
 A release does not have to cover everything. It leaves out whatever has not been checked, and `scope` says what is missing.
 
@@ -361,7 +370,6 @@ A consistent corpus follows all of these rules:
 A checker should also **warn** about things that are probably mistakes:
 
 - a kind that is not in section 3
-- an id whose prefix does not fit what `citations` and `absentFrom` say about the SRD
 - a source that nothing uses
 - two concepts with the same name whose ids differ only in the prefix or the last part
 

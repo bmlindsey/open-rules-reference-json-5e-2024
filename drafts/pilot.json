@@ -3,7 +3,7 @@
   "schemaVersion": "0.1.0",
   "ruleset": "5e-2024",
   "id": "pilot",
-  "version": "0.1.0-draft.4",
+  "version": "0.1.0-draft.5",
   "name": "Sample rules reference",
   "scope": "A sample of 24 rules, spells, feats and other entries. Everything else in the rules is left out.",
   "license": "MIT",
@@ -12,7 +12,7 @@
     "srd-5.2.1": {
       "name": "System Reference Document 5.2.1",
       "medium": "pdf",
-      "prefix": "srd-5.2",
+      "prefix": "5e-2024",
       "publisher": "Wizards of the Coast LLC",
       "published": 2025,
       "version": "5.2.1",
@@ -23,7 +23,7 @@
     "phb-2024": {
       "name": "Player's Handbook (2024)",
       "medium": "print",
-      "prefix": "phb-2024",
+      "prefix": "5e-2024",
       "publisher": "Wizards of the Coast LLC",
       "published": 2024,
       "note": "The first printing (September 2024) does not have the errata corrections cited here."
@@ -38,7 +38,7 @@
   },
   "concepts": [
     {
-      "id": "srd-5.2:rule/ability-check",
+      "id": "5e-2024:rule/ability-check",
       "name": "Ability Check",
       "citations": [
         {
@@ -51,11 +51,6 @@
             ],
             "heading": "Ability Check",
             "page": 176
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -68,11 +63,6 @@
             ],
             "heading": "Ability Check",
             "page": 360
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         },
         {
@@ -85,11 +75,6 @@
             ],
             "heading": "Ability Checks",
             "page": 6
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -103,17 +88,12 @@
             "heading": "Ability Checks",
             "page": 10,
             "endPage": 11
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:rule/advantage",
+      "id": "5e-2024:rule/advantage",
       "name": "Advantage",
       "citations": [
         {
@@ -126,11 +106,6 @@
             ],
             "heading": "Advantage",
             "page": 176
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -143,11 +118,6 @@
             ],
             "heading": "Advantage",
             "page": 360
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         },
         {
@@ -161,11 +131,6 @@
             "heading": "Advantage/Disadvantage",
             "page": 7,
             "endPage": 8
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -179,17 +144,12 @@
             "heading": "Advantage/Disadvantage",
             "page": 12,
             "endPage": 13
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:rule/proficiency",
+      "id": "5e-2024:rule/proficiency",
       "name": "Proficiency",
       "citations": [
         {
@@ -202,11 +162,6 @@
             ],
             "heading": "Proficiency",
             "page": 186
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -219,11 +174,6 @@
             ],
             "heading": "Proficiency",
             "page": 372
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         },
         {
@@ -234,11 +184,6 @@
             "heading": "Proficiency",
             "page": 8,
             "endPage": 9
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -249,17 +194,12 @@
             "heading": "Proficiency",
             "page": 13,
             "endPage": 14
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:condition/prone",
+      "id": "5e-2024:condition/prone",
       "name": "Prone",
       "citations": [
         {
@@ -272,11 +212,6 @@
             ],
             "heading": "Prone [Condition]",
             "page": 186
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -289,17 +224,12 @@
             ],
             "heading": "Prone [Condition]",
             "page": 372
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:action/hide",
+      "id": "5e-2024:action/hide",
       "name": "Hide",
       "citations": [
         {
@@ -312,11 +242,6 @@
             ],
             "heading": "Hide [Action]",
             "page": 183
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -329,15 +254,10 @@
             ],
             "heading": "Hide [Action]",
             "page": 368
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         },
         {
-          "id": "srd-actions",
+          "id": "srd-play-actions",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Playing the Game",
@@ -345,15 +265,10 @@
             "entry": "Hide",
             "page": 10
           },
-          "covers": "A summary in a table; the full rule is in the glossary",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
-          }
+          "covers": "A summary in a table; the full rule is in the glossary"
         },
         {
-          "id": "phb-actions",
+          "id": "phb-play-actions",
           "locator": {
             "book": "phb-2024",
             "chapter": "Playing the Game",
@@ -361,15 +276,10 @@
             "entry": "Hide",
             "page": 15
           },
-          "covers": "A summary in a table; the full rule is in the glossary",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
-          }
+          "covers": "A summary in a table; the full rule is in the glossary"
         },
         {
-          "id": "srd-hiding",
+          "id": "srd-play-hiding",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Playing the Game",
@@ -379,15 +289,10 @@
             "heading": "Hiding",
             "page": 11
           },
-          "covers": "When hiding is possible",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
-          }
+          "covers": "When hiding is possible"
         },
         {
-          "id": "phb-hiding",
+          "id": "phb-play-hiding",
           "locator": {
             "book": "phb-2024",
             "chapter": "Playing the Game",
@@ -397,32 +302,22 @@
             "heading": "Hiding",
             "page": 19
           },
-          "covers": "When hiding is possible",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
-          }
+          "covers": "When hiding is possible"
         },
         {
-          "id": "errata",
+          "id": "errata-glossary",
           "locator": {
             "book": "errata:phb-2024",
             "heading": "Appendix C: “Rules Glossary”",
             "entry": "Hide [Action]",
             "page": 1
           },
-          "covers": "Corrections to the second and third paragraphs of the glossary entry",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 2.0"
-          }
+          "covers": "Corrections to the second and third paragraphs of the glossary entry"
         }
       ]
     },
     {
-      "id": "srd-5.2:action/unarmed-strike",
+      "id": "5e-2024:action/unarmed-strike",
       "name": "Unarmed Strike",
       "citations": [
         {
@@ -435,11 +330,6 @@
             ],
             "heading": "Unarmed Strike",
             "page": 190
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -452,17 +342,12 @@
             ],
             "heading": "Unarmed Strike",
             "page": 377
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:area-of-effect/sphere",
+      "id": "5e-2024:area-of-effect/sphere",
       "name": "Sphere",
       "citations": [
         {
@@ -475,11 +360,6 @@
             ],
             "heading": "Sphere [Area of Effect]",
             "page": 188
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -492,17 +372,12 @@
             ],
             "heading": "Sphere [Area of Effect]",
             "page": 374
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:hazard/burning",
+      "id": "5e-2024:hazard/burning",
       "name": "Burning",
       "citations": [
         {
@@ -515,11 +390,6 @@
             ],
             "heading": "Burning [Hazard]",
             "page": 178
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -532,17 +402,12 @@
             ],
             "heading": "Burning [Hazard]",
             "page": 362
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:sense/darkvision",
+      "id": "5e-2024:sense/darkvision",
       "name": "Darkvision",
       "citations": [
         {
@@ -555,11 +420,6 @@
             ],
             "heading": "Darkvision",
             "page": 180
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
@@ -572,21 +432,16 @@
             ],
             "heading": "Darkvision",
             "page": 365
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:skill/stealth",
+      "id": "5e-2024:skill/stealth",
       "name": "Stealth",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-play",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Playing the Game",
@@ -597,15 +452,10 @@
             "heading": "Skills",
             "entry": "Stealth",
             "page": 9
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-play",
           "locator": {
             "book": "phb-2024",
             "chapter": "Playing the Game",
@@ -616,21 +466,16 @@
             "heading": "Skills",
             "entry": "Stealth",
             "page": 14
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:language/elvish",
+      "id": "5e-2024:language/elvish",
       "name": "Elvish",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-creation",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Character Creation",
@@ -643,15 +488,10 @@
             "entry": "Elvish",
             "page": 20
           },
-          "covers": "The language as a choice, without its origin",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
-          }
+          "covers": "The language as a choice, without its origin"
         },
         {
-          "id": "phb",
+          "id": "phb-creation",
           "locator": {
             "book": "phb-2024",
             "chapter": "Creating a Character",
@@ -663,21 +503,16 @@
             "heading": "Standard Languages",
             "entry": "Elvish",
             "page": 37
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:trait/dwarf/darkvision",
+      "id": "5e-2024:trait/dwarf/darkvision",
       "name": "Darkvision",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-origins",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Character Origins",
@@ -688,15 +523,10 @@
             "heading": "Dwarf",
             "entry": "Darkvision",
             "page": 84
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-origins",
           "locator": {
             "book": "phb-2024",
             "chapter": "Character Origins",
@@ -707,21 +537,16 @@
             "heading": "Dwarf Traits",
             "entry": "Darkvision",
             "page": 188
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:mastery/vex",
+      "id": "5e-2024:mastery/vex",
       "name": "Vex",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-equipment",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Equipment",
@@ -731,15 +556,10 @@
             ],
             "heading": "Vex",
             "page": 90
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-equipment",
           "locator": {
             "book": "phb-2024",
             "chapter": "Equipment",
@@ -749,21 +569,16 @@
             ],
             "heading": "Vex",
             "page": 214
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:armor/shield",
+      "id": "5e-2024:armor/shield",
       "name": "Shield",
       "citations": [
         {
-          "id": "srd-table",
+          "id": "srd-equipment-armor",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Equipment",
@@ -774,15 +589,10 @@
             "entry": "Shield",
             "page": 92
           },
-          "covers": "Price, weight and Armor Class bonus",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
-          }
+          "covers": "Price, weight and Armor Class bonus"
         },
         {
-          "id": "phb-table",
+          "id": "phb-equipment-armor",
           "locator": {
             "book": "phb-2024",
             "chapter": "Equipment",
@@ -793,15 +603,10 @@
             "entry": "Shield",
             "page": 219
           },
-          "covers": "Price, weight and Armor Class bonus",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
-          }
+          "covers": "Price, weight and Armor Class bonus"
         },
         {
-          "id": "srd-training",
+          "id": "srd-equipment-shield",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Equipment",
@@ -812,15 +617,10 @@
             "heading": "Shield",
             "page": 92
           },
-          "covers": "The need for training",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
-          }
+          "covers": "The need for training"
         },
         {
-          "id": "phb-training",
+          "id": "phb-equipment-shield",
           "locator": {
             "book": "phb-2024",
             "chapter": "Equipment",
@@ -831,36 +631,26 @@
             "heading": "Shield",
             "page": 219
           },
-          "covers": "The need for training",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
-          }
+          "covers": "The need for training"
         },
         {
-          "id": "errata",
+          "id": "errata-equipment",
           "locator": {
             "book": "errata:phb-2024",
             "heading": "Chapter 6: “Equipment”",
             "entry": "Armor Table",
             "page": 1
           },
-          "covers": "A correction to the Shield category line of the table",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 2.0"
-          }
+          "covers": "A correction to the Shield category line of the table"
         }
       ]
     },
     {
-      "id": "srd-5.2:spell/shield",
+      "id": "5e-2024:spell/shield",
       "name": "Shield",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-spells",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Spells",
@@ -869,15 +659,10 @@
             ],
             "heading": "Shield",
             "page": 161
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-spells",
           "locator": {
             "book": "phb-2024",
             "chapter": "Spells",
@@ -886,21 +671,16 @@
             ],
             "heading": "Shield",
             "page": 316
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:spell/flaming-sphere",
+      "id": "5e-2024:spell/flaming-sphere",
       "name": "Flaming Sphere",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-spells",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Spells",
@@ -909,15 +689,10 @@
             ],
             "heading": "Flaming Sphere",
             "page": 132
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-spells",
           "locator": {
             "book": "phb-2024",
             "chapter": "Spells",
@@ -926,37 +701,27 @@
             ],
             "heading": "Flaming Sphere",
             "page": 275
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         },
         {
-          "id": "errata",
+          "id": "errata-spells",
           "locator": {
             "book": "errata:phb-2024",
             "heading": "Chapter 7: “Spells”",
             "entry": "Flaming Sphere",
             "page": 1
           },
-          "covers": "A correction to the school of magic",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 2.0"
-          }
+          "covers": "A correction to the school of magic"
         }
       ],
       "note": "SRD 5.2.1 does not include the errata version 2.0 correction, so the SRD and the corrected handbook name different schools of magic."
     },
     {
-      "id": "srd-5.2:feat/archery",
+      "id": "5e-2024:feat/archery",
       "name": "Archery",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-feats",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Feats",
@@ -966,15 +731,10 @@
             ],
             "heading": "Archery",
             "page": 87
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-feats",
           "locator": {
             "book": "phb-2024",
             "chapter": "Feats",
@@ -984,21 +744,16 @@
             ],
             "heading": "Archery",
             "page": 209
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:feat/magic-initiate",
+      "id": "5e-2024:feat/magic-initiate",
       "name": "Magic Initiate",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-feats",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Feats",
@@ -1008,15 +763,10 @@
             ],
             "heading": "Magic Initiate",
             "page": 87
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-feats",
           "locator": {
             "book": "phb-2024",
             "chapter": "Feats",
@@ -1026,21 +776,16 @@
             ],
             "heading": "Magic Initiate",
             "page": 201
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:feat/grappler",
+      "id": "5e-2024:feat/grappler",
       "name": "Grappler",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-feats",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Feats",
@@ -1050,15 +795,10 @@
             ],
             "heading": "Grappler",
             "page": 87
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-feats",
           "locator": {
             "book": "phb-2024",
             "chapter": "Feats",
@@ -1068,36 +808,26 @@
             ],
             "heading": "Grappler",
             "page": 204
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         },
         {
-          "id": "errata",
+          "id": "errata-feats",
           "locator": {
             "book": "errata:phb-2024",
             "heading": "Chapter 5: “Feats”",
             "entry": "Grappler",
             "page": 1
           },
-          "covers": "A correction to the Fast Wrestler benefit",
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 2.0"
-          }
+          "covers": "A correction to the Fast Wrestler benefit"
         }
       ]
     },
     {
-      "id": "srd-5.2:feature/fighter/second-wind",
+      "id": "5e-2024:feature/fighter/second-wind",
       "name": "Second Wind",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-classes",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Classes",
@@ -1107,15 +837,10 @@
             ],
             "heading": "Level 1: Second Wind",
             "page": 48
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-classes",
           "locator": {
             "book": "phb-2024",
             "chapter": "Character Classes",
@@ -1125,21 +850,16 @@
             ],
             "heading": "Level 1: Second Wind",
             "page": 91
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+      "id": "5e-2024:option/eldritch-invocations/agonizing-blast",
       "name": "Agonizing Blast",
       "citations": [
         {
-          "id": "srd",
+          "id": "srd-classes",
           "locator": {
             "book": "srd-5.2.1",
             "chapter": "Classes",
@@ -1149,15 +869,10 @@
             ],
             "heading": "Agonizing Blast",
             "page": 72
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "PDF, version 5.2.1"
           }
         },
         {
-          "id": "phb",
+          "id": "phb-classes",
           "locator": {
             "book": "phb-2024",
             "chapter": "Character Classes",
@@ -1167,21 +882,16 @@
             ],
             "heading": "Agonizing Blast",
             "page": 155
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ]
     },
     {
-      "id": "phb-2024:feat/lucky",
+      "id": "5e-2024:feat/lucky",
       "name": "Lucky",
       "citations": [
         {
-          "id": "phb",
+          "id": "phb-feats",
           "locator": {
             "book": "phb-2024",
             "chapter": "Feats",
@@ -1191,11 +901,6 @@
             ],
             "heading": "Lucky",
             "page": 201
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ],
@@ -1211,11 +916,11 @@
       ]
     },
     {
-      "id": "phb-2024:feature/ranger/beast-master/primal-companion",
+      "id": "5e-2024:feature/ranger/beast-master/primal-companion",
       "name": "Primal Companion",
       "citations": [
         {
-          "id": "phb",
+          "id": "phb-classes",
           "locator": {
             "book": "phb-2024",
             "chapter": "Character Classes",
@@ -1226,11 +931,6 @@
             ],
             "heading": "Level 3: Primal Companion",
             "page": 122
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ],
@@ -1246,11 +946,11 @@
       ]
     },
     {
-      "id": "phb-2024:creature/beast-of-the-land",
+      "id": "5e-2024:creature/beast-of-the-land",
       "name": "Beast of the Land",
       "citations": [
         {
-          "id": "phb",
+          "id": "phb-classes",
           "locator": {
             "book": "phb-2024",
             "chapter": "Character Classes",
@@ -1261,11 +961,6 @@
             ],
             "heading": "Beast of the Land",
             "page": 123
-          },
-          "checked": {
-            "date": "2026-12-25",
-            "by": "Brandon Lindsey",
-            "against": "first printing, September 2024"
           }
         }
       ],
