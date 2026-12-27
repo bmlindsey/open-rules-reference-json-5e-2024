@@ -6,59 +6,57 @@
   "version": "0.1.0-draft.1",
   "name": "Example corpus",
   "scope": "Four concepts that show the format. Everything else is left out.",
-  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "sources": {
-    "srd-5.2.1": { "name": "System Reference Document 5.2.1", "medium": "pdf", "prefix": "srd-5.2", "license": "CC-BY-4.0", "url": "https://www.dndbeyond.com/srd" },
-    "phb-2024": { "name": "Player's Handbook (2024)", "medium": "print", "prefix": "phb-2024", "published": 2024 }
+    "phb-2024": { "name": "Player's Handbook (2024)", "medium": "print", "prefix": "5e-2024", "published": 2024 },
+    "errata:phb-2024": { "name": "Player's Handbook errata", "medium": "pdf", "version": "2.0" }
   },
   "concepts": [
     {
-      "id": "srd-5.2:rule/ability-check",
+      "id": "5e-2024:rule/ability-check",
       "name": "Ability Check",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": { "book": "srd-5.2.1", "chapter": "Rules Glossary", "heading": "Ability Check", "page": 176 },
-          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
+          "id": "phb-glossary",
+          "locator": { "book": "phb-2024", "chapter": "Rules Glossary", "heading": "Ability Check", "page": 360 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
         },
         {
-          "id": "srd-play",
-          "locator": { "book": "srd-5.2.1", "chapter": "Playing the Game", "heading": "Ability Checks", "page": 6 },
-          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
-        },
-        { "id": "phb-glossary", "locator": { "book": "phb-2024", "chapter": "Rules Glossary", "heading": "Ability Check" } }
+          "id": "phb-play",
+          "locator": { "book": "phb-2024", "chapter": "Playing the Game", "heading": "Ability Checks", "page": 10, "endPage": 11 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
+        }
       ]
     },
     {
-      "id": "srd-5.2:condition/grappled",
+      "id": "5e-2024:condition/grappled",
       "name": "Grappled",
       "citations": [
         {
-          "id": "srd-glossary",
-          "locator": { "book": "srd-5.2.1", "chapter": "Rules Glossary", "heading": "Grappled [Condition]", "page": 182 },
-          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
+          "id": "phb-glossary",
+          "locator": { "book": "phb-2024", "chapter": "Rules Glossary", "heading": "Grappled [Condition]", "page": 367 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
         }
       ]
     },
     {
-      "id": "srd-5.2:feat/archery",
+      "id": "5e-2024:feat/archery",
       "name": "Archery",
       "citations": [
         {
-          "id": "srd",
-          "locator": { "book": "srd-5.2.1", "chapter": "Feats", "parents": ["Feat Descriptions", "Fighting Style Feats"], "heading": "Archery", "page": 87 },
-          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" }
+          "id": "phb-feats",
+          "locator": { "book": "phb-2024", "chapter": "Feats", "parents": ["Feat Descriptions", "Fighting Style Feats"], "heading": "Archery", "page": 209 },
+          "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "first printing" }
         }
       ]
     },
     {
-      "id": "phb-2024:feat/lucky",
+      "id": "5e-2024:feat/lucky",
       "name": "Lucky",
       "citations": [
-        { "id": "phb", "locator": { "book": "phb-2024", "chapter": "Feats", "heading": "Lucky" } }
+        { "id": "phb-feats", "locator": { "book": "phb-2024", "chapter": "Feats", "heading": "Lucky" } }
       ],
       "absentFrom": [
-        { "book": "srd-5.2.1", "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 5.2.1" } }
+        { "book": "errata:phb-2024", "checked": { "date": "2026-12-25", "by": "Example Reviewer", "against": "PDF, version 2.0" } }
       ]
     }
   ]

@@ -24,14 +24,13 @@
       "type": "object",
       "propertyNames": {"$ref": "#/$defs/bookCode"},
       "properties": {
-        "srd-5.2.1": {"properties": {"prefix": {"const": "srd-5.2"}}},
-        "phb-2024": {"properties": {"prefix": {"const": "phb-2024"}}},
-        "dmg-2024": {"properties": {"prefix": {"const": "dmg-2024"}}},
-        "mm-2024": {"properties": {"prefix": {"const": "mm-2024"}}},
-        "basic-rules-2024": {"properties": {"prefix": false}}
+        "phb-2024": {"properties": {"prefix": {"const": "5e-2024"}}},
+        "dmg-2024": {"properties": {"prefix": {"const": "5e-2024"}}},
+        "mm-2024": {"properties": {"prefix": {"const": "5e-2024"}}},
+        "basic-rules-2024": {"properties": {"prefix": {"const": "5e-2024"}}}
       },
       "patternProperties": {
-        ":": {"properties": {"prefix": {"not": {"enum": ["srd-5.2", "phb-2024", "dmg-2024", "mm-2024"]}}}},
+        ":": {"properties": {"prefix": {"not": {"const": "5e-2024"}}}},
         "": {"$ref": "#/$defs/source"}
       }
     },
@@ -53,7 +52,7 @@
     "bookCode": {
       "description": "One of the fixed codes, or prefix:word for any other source.",
       "type": "string",
-      "pattern": "^(?:srd-5\\.2\\.1|phb-2024|dmg-2024|mm-2024|basic-rules-2024|[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*)$"
+      "pattern": "^(?:phb-2024|dmg-2024|mm-2024|basic-rules-2024|[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*)$"
     },
     "extensions": {
       "description": "Application data, under a reverse-DNS name the application controls. Must not change the meaning of any other field.",
@@ -67,7 +66,7 @@
       "properties": {
         "name": {"$ref": "#/$defs/text", "description": "Title."},
         "medium": {"enum": ["print", "pdf", "web"], "description": "What a reader opens."},
-        "prefix": {"$ref": "#/$defs/prefix", "description": "Prefix of the ids of concepts first found in this source."},
+        "prefix": {"$ref": "#/$defs/prefix", "description": "The id prefix that belongs to this source."},
         "publisher": {"$ref": "#/$defs/text", "description": "Publisher."},
         "published": {"description": "Year.", "type": "integer", "minimum": 1000, "maximum": 9999},
         "version": {"$ref": "#/$defs/text", "description": "Version of the document."},
@@ -85,7 +84,7 @@
       "type": "object",
       "properties": {
         "id": {"$ref": "#/$defs/conceptId"},
-        "name": {"$ref": "#/$defs/text", "description": "The name as printed in the source of the prefix, without a tag in brackets."},
+        "name": {"$ref": "#/$defs/text", "description": "The printed name, without a tag in brackets. From the Player's Handbook if it is there."},
         "otherNames": {"description": "Other printed names, for search only.", "type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 1, "uniqueItems": true},
         "citations": {"description": "Where it is printed. May be empty in a draft.", "type": "array", "items": {"$ref": "#/$defs/citation"}},
         "absentFrom": {"description": "Sources that somebody searched without finding it.", "type": "array", "items": {"$ref": "#/$defs/absence"}, "minItems": 1},

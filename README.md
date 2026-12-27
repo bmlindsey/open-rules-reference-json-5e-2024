@@ -4,33 +4,33 @@ Open Rules Reference JSON is a shared way to say **where a rule is printed**.
 
 It works like the index at the back of a book, in a form that software can read. For each rule, spell, feat or condition, it gives:
 
-- **an id**, such as `srd-5.2:condition/grappled`, so that different apps can refer to the same thing
+- **an id**, such as `5e-2024:condition/grappled`, so that different apps can refer to the same thing
 - **the places it is printed**, by book, chapter, heading and page
-- **who checked each place**, when, and in which copy of the book
+- **who checked each place**, if anyone has, with the date and the copy of the book
 
-It tells you where to read a rule, not what the rule says. You still need the book or the free [System Reference Document (SRD)](https://www.dndbeyond.com/srd) for that.
+It tells you where to read a rule, not what the rule says. You still need the book for that.
 
 ## What it looks like
 
-This entry says that the Grappled condition is on page 182 of the SRD:
+This entry says that the Grappled condition is on page 367 of the *Player's Handbook*:
 
 ```json
 {
-  "id": "srd-5.2:condition/grappled",
+  "id": "5e-2024:condition/grappled",
   "name": "Grappled",
   "citations": [
     {
-      "id": "srd-glossary",
+      "id": "phb-glossary",
       "locator": {
-        "book": "srd-5.2.1",
+        "book": "phb-2024",
         "chapter": "Rules Glossary",
         "heading": "Grappled [Condition]",
-        "page": 182
+        "page": 367
       },
       "checked": {
         "date": "2026-12-25",
         "by": "Example Reviewer",
-        "against": "PDF, version 5.2.1"
+        "against": "first printing"
       }
     }
   ]
@@ -41,7 +41,7 @@ This entry says that the Grappled condition is on page 182 of the SRD:
 
 | File | What it is for |
 | --- | --- |
-| [Sample index](drafts/pilot.json) | 24 rules, spells, feats and other entries you can look through or use. A person has checked every place in it against the source. |
+| [Sample index](drafts/pilot.json) | 24 rules, spells, feats and other entries you can look through or use. Its places are not marked as checked, so look in the book before you rely on one. |
 | [Small example](examples/example-corpus.json) | Four entries that show the format. A good starting point for your own file. |
 | [Specification](SPECIFICATION.md) | What every field means, and the rules a file must follow. |
 | [Schema](schemas/0.1.0/corpus.schema.json) | Lets editors and other software check the layout of a file. |
@@ -76,6 +76,6 @@ The checker cannot tell whether a page number is right. Only a person with the b
 
 ## License
 
-This project is free to use under the [MIT License](LICENSE). Material from the SRD is under the Creative Commons Attribution 4.0 license, as credited in the [notice](NOTICE.md).
+This project is free to use under the [MIT License](LICENSE). The [notice](NOTICE.md) says what it uses from the books.
 
 This is an independent, unofficial project. It is compatible with fifth edition.
